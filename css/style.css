@@ -1483,3 +1483,26 @@ footer {
 .product-card > img {
   height: 195px !important;
 }
+/* ===== FIX: SLIM FLIPKART BANNER SO PRODUCTS SHOW IMMEDIATELY ===== */
+.hero {
+  margin: 8px auto 10px !important;
+  background: #eaf1fb !important;
+}
+
+.slider {
+  aspect-ratio: auto !important;
+  height: 280px !important;
+}
+
+.slider .slide {
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #eaf1fb !important;
+}
+
+/* Mobile banner height */
+@media (max-width: 768px) {
+  .slider {
+    height: 160px !important;
+  }
+}
