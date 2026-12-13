@@ -1980,3 +1980,185 @@ html{
     margin: 0;
     box-sizing: border-box;
 }
+/* ===== FLIPKART STYLE THEME OVERRIDE FOR P3S SMART STORE ===== */
+:root {
+  --ink: #212121;
+  --ink-soft: #4a4a4a;
+  --primary: #2874f0;
+  --primary-dark: #1c5ed6;
+  --primary-tint: #eef4ff;
+  --primary-tint-2: #f1f3f6;
+  --gold: #ffe500;
+  --gold-dark: #f2d900;
+  --gold-tint: #fffbe0;
+  --deal: #fb641b;
+  --deal-dark: #e85814;
+  --deal-tint: #fff0e8;
+  --success: #388e3c;
+  --success-tint: #e8f5e9;
+  --bg: #f1f3f6;
+  --surface: #ffffff;
+  --border: #e0e0e0;
+  --text: #212121;
+  --text-muted: #666666;
+  --text-faint: #878787;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+}
+
+body {
+  background: #f1f3f6 !important;
+  color: #212121 !important;
+}
+
+/* Flipkart Royal Blue Header */
+header {
+  background: #2874f0 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14) !important;
+  padding: 10px 5% !important;
+}
+
+header .logo img {
+  background: #ffffff;
+  padding: 4px 8px;
+  border-radius: 2px;
+  width: 148px !important;
+}
+
+header nav a,
+header .header-icons a,
+header .mobile-cart,
+header .menu-toggle {
+  color: #ffffff !important;
+}
+
+header nav a:hover,
+header .header-icons a:hover {
+  color: #ffe500 !important;
+}
+
+/* Clean Rectangular White Search Bar */
+.search-box {
+  border: none !important;
+  border-radius: 2px !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12) !important;
+  background: #ffffff !important;
+  max-width: 560px !important;
+}
+
+.search-box input {
+  padding: 10px 14px !important;
+  font-size: 14px !important;
+  color: #212121 !important;
+}
+
+.search-box button {
+  background: #ffffff !important;
+  color: #2874f0 !important;
+  height: 40px !important;
+  width: 44px !important;
+}
+
+.search-box button:hover {
+  background: #f5f9ff !important;
+}
+
+/* Hero Banner */
+.hero {
+  background: #2874f0 !important;
+  margin-bottom: 12px;
+}
+
+.slide {
+  background: #2874f0 !important;
+}
+
+/* Crisp White Section Cards */
+.categories,
+.products {
+  padding: 20px 5% !important;
+}
+
+.categories h2,
+.products h2 {
+  text-align: left !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: #212121 !important;
+  background: #ffffff;
+  padding: 14px 18px;
+  margin-bottom: 12px !important;
+  border-bottom: 1px solid #e0e0e0;
+  border-radius: 2px;
+}
+
+.card,
+.product-card {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  transition: box-shadow 0.2s ease, transform 0.2s ease !important;
+}
+
+.card:hover,
+.product-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Badge, Price & Discount */
+.product-card .badge {
+  background: #388e3c !important;
+  color: #ffffff !important;
+  border-radius: 2px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+.product-card .price {
+  color: #212121 !important;
+  font-weight: 700 !important;
+}
+
+.product-card .old-price {
+  color: #878787 !important;
+  text-decoration: line-through;
+}
+
+.product-card .discount {
+  color: #388e3c !important;
+  font-weight: 600 !important;
+}
+
+/* Flipkart Orange CTA Buttons */
+.product-card button,
+.product-card .buy-btn,
+.product-card a[class*="btn"] {
+  background: #fb641b !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 2px !important;
+  font-weight: 700 !important;
+}
+
+.product-card button:hover,
+.product-card .buy-btn:hover {
+  background: #e85814 !important;
+}
+
+/* Deep Navy Flipkart Footer */
+footer {
+  background: #172337 !important;
+  color: #d1d5db !important;
+}
+
+footer a {
+  color: #d1d5db !important;
+}
+
+footer a:hover {
+  color: #ffffff !important;
+}
