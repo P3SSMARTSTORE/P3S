@@ -1413,3 +1413,73 @@ footer {
 
 /* Featured Products row mein khaali jagah bharne ke liye */
 .product-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important; }
+/* ===== FIX: COMPACT CATEGORY VIEW & PROPER CARD SIZE ===== */
+
+/* Back button ko header ke neeche clean position dein */
+#categoryBack {
+  top: 72px !important;
+  left: 16px !important;
+}
+
+#categoryBackBtn {
+  padding: 7px 14px !important;
+  font-size: 12.5px !important;
+  border-radius: 4px !important;
+}
+
+/* Price History box ko slim aur compact banayein */
+.price-checker {
+  max-width: 1360px !important;
+  margin: 10px auto !important;
+}
+
+.price-checker-box {
+  padding: 14px 18px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px 18px !important;
+  text-align: left !important;
+}
+
+.price-checker-box h2 {
+  font-size: 16px !important;
+  margin: 0 !important;
+}
+
+.price-checker-box p,
+.price-checker-box small {
+  display: none !important;
+}
+
+.tracker-status {
+  margin: 0 !important;
+  padding: 3px 10px !important;
+  font-size: 11px !important;
+}
+
+.price-search {
+  margin: 0 !important;
+  flex: 1 1 320px !important;
+  max-width: 480px !important;
+}
+
+.price-search input,
+.price-search button {
+  height: 36px !important;
+  font-size: 13px !important;
+}
+
+/* Product cards ko Flipkart-size mein rakhein (stretched nahi honge) */
+.product-grid,
+#deals .product-grid,
+#best-sellers .product-grid {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 285px)) !important;
+  justify-content: flex-start !important;
+  gap: 16px !important;
+}
+
+.product-card > img {
+  height: 195px !important;
+}
