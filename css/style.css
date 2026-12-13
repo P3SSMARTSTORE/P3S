@@ -1224,3 +1224,181 @@ footer p {
     grid-template-columns: 1fr;
   }
 }
+/* ===== P3S SMART STORE — PRO POLISH LAYER (v3) ===== */
+
+/* Crisp Font Rendering & Selection */
+::selection {
+  background: #2874f0;
+  color: #ffffff;
+}
+
+body {
+  background: #f1f3f6 !important;
+}
+
+/* Slimmer, Sharper Header */
+header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 3px 14px rgba(15, 23, 42, 0.16) !important;
+}
+
+header .logo img {
+  transition: transform 0.2s ease;
+}
+
+header .logo img:hover {
+  transform: scale(1.02);
+}
+
+/* Better Section Rhythm & Header Accents */
+.categories,
+.products,
+.price-checker-box,
+.about-section {
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05) !important;
+  border: 1px solid #e5e9f0 !important;
+}
+
+.categories h2,
+.products h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 19px !important;
+  padding-bottom: 12px !important;
+  margin-bottom: 16px !important;
+  border-bottom: 1px solid #edf0f5 !important;
+  position: relative;
+}
+
+.categories h2::after,
+.products h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 64px;
+  height: 3px;
+  background: #2874f0;
+  border-radius: 2px;
+}
+
+/* Studio-Style Product Cards */
+.product-card {
+  border: 1px solid #eaedf2 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+}
+
+.product-card:hover {
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1) !important;
+  transform: translateY(-4px) !important;
+}
+
+.product-card > img {
+  background: radial-gradient(circle at center, #ffffff 0%, #f5f7fa 100%) !important;
+  padding: 16px !important;
+}
+
+.product-title {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #172337 !important;
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  background: #edf7ed;
+  color: #2e7d32 !important;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 12px !important;
+}
+
+.price {
+  font-size: 19px !important;
+  letter-spacing: -0.02em;
+}
+
+.discount {
+  display: inline-block;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #2e7d32 !important;
+}
+
+/* Subtle Button Tactile Feedback */
+.buy-btn,
+.add-cart-btn,
+.share-wa-btn {
+  border-radius: 5px !important;
+  letter-spacing: 0.015em;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.buy-btn:active,
+.add-cart-btn:active,
+.share-wa-btn:active {
+  transform: scale(0.98) !important;
+}
+
+/* Flipkart App-Style Horizontal Category Strip on Mobile */
+@media (max-width: 768px) {
+  .categories {
+    padding: 12px 0 14px !important;
+  }
+
+  .categories h2 {
+    margin: 0 12px 12px !important;
+    font-size: 16px !important;
+  }
+
+  .category-grid {
+    display: flex !important;
+    overflow-x: auto !important;
+    gap: 10px !important;
+    padding: 2px 12px 6px !important;
+    scrollbar-width: none;
+  }
+
+  .category-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-link {
+    flex: 0 0 108px !important;
+  }
+
+  .card {
+    padding: 12px 8px !important;
+    border-radius: 8px !important;
+  }
+
+  .card i {
+    font-size: 24px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .card h3 {
+    font-size: 12px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Subtle Accessibility Focus Ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #2874f0;
+  outline-offset: 2px;
+}
+
+/* Smooth Footer Polish */
+footer {
+  background: linear-gradient(180deg, #172337 0%, #101927 100%) !important;
+}
