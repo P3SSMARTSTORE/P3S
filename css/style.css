@@ -1684,3 +1684,73 @@ footer {
   background: #0f172a !important;
   border-top: 2px solid #2874f0 !important;
 }
+/* ===== BULLETPROOF BUTTON COLOR, ORDER & HEIGHT FIX ===== */
+html body .product-card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+}
+
+html body .product-card .product-info {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+}
+
+html body .product-card .product-actions {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  margin-top: auto !important;
+  padding-top: 10px !important;
+}
+
+/* 1. Buy on Amazon — Top Primary CTA */
+html body .product-card .buy-btn,
+html body .product-card a.buy-btn {
+  order: 1 !important;
+  background: #ea580c !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 5px !important;
+  margin: 0 !important;
+}
+
+html body .product-card .buy-btn:hover {
+  background: #c2410c !important;
+}
+
+/* 2. Share on WhatsApp — Clean Subtle Green */
+html body .product-card .share-wa-btn,
+html body .product-card a.share-wa-btn {
+  order: 2 !important;
+  background: #ffffff !important;
+  color: #166534 !important;
+  border: 1px solid #bbf7d0 !important;
+  border-radius: 5px !important;
+  margin: 0 !important;
+}
+
+html body .product-card .share-wa-btn:hover {
+  background: #f0fdf4 !important;
+}
+
+/* 3. Add to Cart — Calm Neutral Slate (NO yellow!) */
+html body .product-card .add-cart-btn,
+html body .product-card button.add-cart-btn {
+  order: 3 !important;
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 5px !important;
+  margin: 0 !important;
+}
+
+html body .product-card .add-cart-btn:hover {
+  background: #e2e8f0 !important;
+}
+
+/* Har row mein cards ki bottom line 100% seedhi */
+html body .product-grid {
+  align-items: stretch !important;
+}
