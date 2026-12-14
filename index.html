@@ -1,2011 +1,498 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P3S Smart Store | Best Amazon Deals, Offers & Smart Shopping</title>
+  <meta name="description" content="Handpicked daily deals across mobiles, electronics, accessories, grocery, home decor, and travel at P3S Smart Store. Direct Amazon India links." />
+  <meta property="og:title" content="P3S Smart Store | Best Deals & Smart Shopping" />
+  <meta property="og:description" content="Compare deals across mobiles, electronics, grocery, travel, and home decor at P3S Smart Store." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://p3ssmartstore.github.io/P3S/" />
+  <meta property="og:image" content="https://p3ssmartstore.github.io/P3S/images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #2874f0;
+      --blue-dark: #1c5ed6;
+      --yellow: #ffe500;
+      --orange: #fb641b;
+      --orange-dark: #e05310;
+      --green: #388e3c;
+      --wa: #25d366;
+      --navy: #172337;
+      --bg: #f1f3f6;
+      --text: #212121;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "DM Sans", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4, .brand { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; }
+    img { max-width: 100%; display: block; }
+    .tabular { font-variant-numeric: tabular-nums; }
 
-    <title>P3S Smart Store | Best Deals, Offers & Smart Shopping</title>
-    <meta name="description"
-      content="Discover deals, offers and useful products across mobiles, electronics, accessories, grocery, home and more at P3S Smart Store.">
-<!-- Open Graph / Social Sharing -->
+    /* Header */
+    header { position: sticky; top: 0; z-index: 40; background: var(--blue); color: #fff; box-shadow: 0 2px 8px rgba(15,23,42,0.16); }
+    .hdr-inner { max-width: 1280px; margin: 0 auto; padding: 0 18px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { font-size: 20px; font-weight: 800; font-style: italic; letter-spacing: -0.02em; color: #fff; background: none; border: none; white-space: nowrap; flex-shrink: 0; }
+    .brand:hover { color: var(--yellow); }
 
-<meta property="og:title"
-      content="P3S Smart Store | Best Deals & Smart Shopping">
+    .search-wrap { position: relative; flex: 1; max-width: 560px; }
+    .search-box { display: flex; align-items: center; background: #fff; border-radius: 3px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+    .search-box input { flex: 1; height: 40px; border: none; outline: none; padding: 0 14px; font-size: 14px; color: var(--text); }
+    .search-box button { height: 40px; padding: 0 14px; border: none; background: #fff; color: var(--blue); font-size: 14px; font-weight: 700; }
+    .search-box button:hover { background: #eff6ff; }
+    .suggest-list { position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: #fff; color: var(--text); border: 1px solid var(--border); border-radius: 3px; box-shadow: 0 10px 24px rgba(0,0,0,0.14); z-index: 60; overflow: hidden; display: none; }
+    .suggest-list.open { display: block; }
+    .suggest-item { width: 100%; padding: 10px 14px; border: none; background: #fff; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; }
+    .suggest-item:hover { background: #f8fafc; }
+    .suggest-name { font-size: 13.5px; font-weight: 600; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .suggest-price { font-size: 13px; font-weight: 700; color: var(--blue); flex-shrink: 0; }
 
-<meta property="og:description"
-      content="Discover great deals on mobiles, electronics, accessories, grocery, home products and more.">
+    .hdr-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .hdr-btn { background: transparent; border: none; color: #fff; font-size: 13.5px; font-weight: 600; padding: 8px 10px; border-radius: 3px; white-space: nowrap; }
+    .hdr-btn:hover { background: rgba(255,255,255,0.14); }
+    .hdr-wa { background: #fff; color: #0c2e19; font-size: 13px; font-weight: 700; padding: 7px 14px; border-radius: 3px; white-space: nowrap; }
+    .hdr-wa:hover { background: #dcfce7; }
 
-<meta property="og:type"
-      content="website">
+    /* Category Strip */
+    .cat-bar { background: #fff; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+    .cat-bar::-webkit-scrollbar { display: none; }
+    .cat-inner { max-width: 1280px; margin: 0 auto; padding: 8px 18px; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: max-content; }
+    .cat-btn { border: none; background: transparent; padding: 7px 14px; border-radius: 3px; font-size: 13.5px; font-weight: 600; color: #334155; white-space: nowrap; transition: background 0.15s, color 0.15s; }
+    .cat-btn:hover { background: #f8fafc; color: var(--blue); }
+    .cat-btn.active { background: #eff6ff; color: var(--blue); }
 
-<meta property="og:url"
-      content="https://p3ssmartstore.github.io/P3S/">
+    /* Hero */
+    .container { max-width: 1280px; margin: 0 auto; padding: 16px 18px; }
+    .hero { background: linear-gradient(110deg, #0e2d6e 0%, #1d56be 58%, #2874f0 100%); color: #fff; border-radius: 3px; padding: 36px 40px; box-shadow: 0 2px 8px rgba(15,23,42,0.08); margin-bottom: 18px; position: relative; overflow: hidden; }
+    .hero-kicker { font-size: 12.5px; font-weight: 700; color: var(--yellow); margin-bottom: 8px; letter-spacing: 0.02em; }
+    .hero h1 { font-size: clamp(24px, 3.4vw, 38px); font-weight: 800; line-height: 1.14; max-width: 560px; margin-bottom: 10px; }
+    .hero p { font-size: 14.5px; color: #dbeafe; max-width: 500px; margin-bottom: 20px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-yellow { background: var(--yellow); color: var(--navy); border: none; font-size: 13.5px; font-weight: 700; padding: 10px 20px; border-radius: 3px; }
+    .btn-yellow:hover { background: #f2d900; }
+    .btn-wa { background: var(--wa); color: #0c2e19; font-size: 13.5px; font-weight: 700; padding: 10px 20px; border-radius: 3px; }
+    .btn-wa:hover { background: #1ebe5d; }
 
-<meta property="og:image"
-      content="https://p3ssmartstore.github.io/P3S/images/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
-    <link rel="stylesheet" href="css/style.css?v=30">
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    /* Toolbar */
+    .toolbar { background: #fff; border: 1px solid var(--border); border-radius: 3px; padding: 14px 18px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .toolbar h2 { font-size: 19px; font-weight: 700; color: #0f172a; }
+    .toolbar-sub { font-size: 12px; color: var(--muted); }
+    .toolbar-right { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .toggle-btn { height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 3px; background: #fff; font-size: 12.5px; font-weight: 600; color: #334155; }
+    .toggle-btn.active { border-color: var(--blue); background: #eff6ff; color: var(--blue); }
+    .sort-select { height: 36px; padding: 0 10px; border: 1px solid var(--border); border-radius: 3px; background: #fff; font-size: 12.5px; font-weight: 600; color: #1e293b; }
+
+    /* Product Grid */
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: stretch; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 3px; overflow: hidden; display: flex; flex-direction: column; height: 100%; transition: box-shadow 0.2s, transform 0.2s; }
+    .card:hover { box-shadow: 0 8px 20px rgba(15,23,42,0.1); transform: translateY(-2px); }
+    .card-img { position: relative; aspect-ratio: 4/3; background: #f8fafc; padding: 12px; border-bottom: 1px solid #f1f5f9; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .card-img img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.25s; }
+    .card:hover .card-img img { transform: scale(1.03); }
+    .wish-btn { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.95); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+    .card-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .verified { color: var(--blue); font-weight: 600; white-space: nowrap; }
+    .card-title { font-size: 14.5px; font-weight: 600; color: #0f172a; line-height: 1.38; min-height: 2.76em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 8px; cursor: pointer; }
+    .card-title:hover { color: var(--blue); }
+    .rating-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .star-badge { background: var(--green); color: #fff; font-weight: 700; font-size: 11px; padding: 2px 6px; border-radius: 2px; }
+    .price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 6px; }
+    .price { font-size: 18px; font-weight: 700; color: #0f172a; }
+    .mrp { font-size: 12px; color: #94a3b8; text-decoration: line-through; }
+    .off { font-size: 12px; font-weight: 700; color: var(--green); }
+    .card-note { font-size: 11.5px; color: var(--muted); margin: 4px 0 10px; }
+    .card-btns { display: flex; gap: 8px; }
+    .btn-grab { flex: 1; height: 36px; display: inline-flex; align-items: center; justify-content: center; background: var(--orange); color: #fff; border: none; border-radius: 3px; font-size: 12.5px; font-weight: 700; }
+    .btn-grab:hover { background: var(--orange-dark); }
+    .btn-details { height: 36px; padding: 0 12px; background: #fff; border: 1px solid var(--border); color: #334155; border-radius: 3px; font-size: 12px; font-weight: 600; }
+    .btn-details:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Empty State */
+    .empty { background: #fff; border: 1px solid var(--border); border-radius: 3px; padding: 48px 20px; text-align: center; }
+
+    /* Modal & Drawer */
+    .overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .overlay.open { display: flex; }
+    .overlay.drawer-mode { justify-content: flex-end; align-items: stretch; padding: 0; }
+    .modal { background: #fff; width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto; border-radius: 4px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); position: relative; padding: 24px; }
+    .modal-close { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: #fff; font-size: 16px; }
+    .modal-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; }
+    .modal-img { aspect-ratio: 4/3; background: #f8fafc; border: 1px solid #f1f5f9; border-radius: 3px; padding: 14px; display: flex; align-items: center; justify-content: center; }
+    .modal-img img { width: 100%; height: 100%; object-fit: contain; }
+    .drawer { width: 100%; max-width: 400px; background: #fff; height: 100%; display: flex; flex-direction: column; box-shadow: -6px 0 24px rgba(0,0,0,0.2); }
+    .drawer-hdr { padding: 16px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 16px; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 12px 18px; }
+    .wish-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f1f5f9; align-items: center; }
+    .wish-item img { width: 58px; height: 58px; object-fit: contain; background: #f8fafc; border-radius: 3px; padding: 4px; }
+
+    /* Toast */
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 3px; font-size: 13px; font-weight: 600; z-index: 200; display: none; box-shadow: 0 8px 20px rgba(0,0,0,0.22); }
+    .toast.show { display: block; }
+
+    /* Footer */
+    footer { background: var(--navy); color: #cbd5e1; margin-top: 32px; border-top: 3px solid var(--blue); }
+    .ftr-inner { max-width: 1280px; margin: 0 auto; padding: 36px 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; font-size: 13.5px; }
+    footer h4 { font-size: 12px; color: #94a3b8; margin-bottom: 10px; }
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    footer ul button { border: none; background: none; color: #cbd5e1; font-size: 13.5px; text-align: left; }
+    footer ul button:hover { color: #fff; }
+    .ftr-bottom { border-top: 1px solid rgba(255,255,255,0.1); }
+    .ftr-bottom-inner { max-width: 1280px; margin: 0 auto; padding: 14px 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #94a3b8; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+      .ftr-inner { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .hdr-inner { height: auto; flex-wrap: wrap; padding: 10px 14px; gap: 10px; }
+      .search-wrap { order: 3; max-width: 100%; flex-basis: 100%; }
+      .hdr-wa { display: none; }
+      .hero { padding: 26px 20px; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .card-body { padding: 10px; }
+      .card-title { font-size: 13px; }
+      .price { font-size: 15px; }
+      .card-btns { flex-direction: column; }
+      .modal-grid { grid-template-columns: 1fr; }
+      .ftr-inner { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
-
 <body>
+  <header>
+    <div class="hdr-inner">
+      <button class="brand" onclick="resetStore()">P3S Smart Store</button>
 
-<header>
-
-    <!-- Mobile Top Row -->
-    <div class="mobile-top-row">
-
-        <div class="logo">
-            <img src="images/logo.png" alt="P3S Smart Store Logo">
+      <div class="search-wrap" id="searchWrap">
+        <div class="search-box">
+          <input id="searchInput" type="text" placeholder="Search for mobiles, electronics, grocery and more" oninput="onSearchInput()" onfocus="onSearchInput()" />
+          <button type="button" onclick="hideSuggest()">Search</button>
         </div>
+        <div class="suggest-list" id="suggestList"></div>
+      </div>
 
-        <button id="menuToggle"
-                class="menu-toggle"
-                type="button"
-                aria-label="Open menu">
-            ☰
-        </button>
-
-        <a href="#" id="mobileCartLink" class="mobile-cart">
-            🛒 <span id="mobileCartCount">0</span>
-        </a>
-
+      <div class="hdr-actions">
+        <button class="hdr-btn" onclick="openWishlist()">Saved (<span id="wishCount">0</span>)</button>
+        <a class="hdr-wa" href="https://whatsapp.com/channel/0029VbDO46qFSAt75u4R0B3F" target="_blank" rel="noopener noreferrer">WhatsApp Deals</a>
+      </div>
     </div>
+  </header>
 
+  <nav class="cat-bar" aria-label="Categories">
+    <div class="cat-inner" id="catBar"></div>
+  </nav>
 
-    <!-- Search -->
+  <main class="container">
+    <section class="hero">
+      <div class="hero-kicker">P3S Smart Store · Verified Daily Deals</div>
+      <h1>Handpicked Offers, Direct Amazon Deals</h1>
+      <p>Compare prices and grab top discounts across mobiles, smart TVs, earbuds, grocery, travel bags, and home essentials.</p>
+      <div class="hero-btns">
+        <button class="btn-yellow" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Browse All Deals →</button>
+        <a class="btn-wa" href="https://whatsapp.com/channel/0029VbDO46qFSAt75u4R0B3F" target="_blank" rel="noopener noreferrer">Join WhatsApp Deals</a>
+      </div>
+    </section>
 
-    <div class="search-box">
-
-        <input
-            type="text"
-            id="searchInput"
-            placeholder="Search mobiles, electronics, accessories...">
-
-        <button type="button"
-                id="searchButton"
-                aria-label="Search">
-
-            <i class="fa-solid fa-magnifying-glass"></i>
-
-        </button>
-
-    </div>
-
-
-  <!-- Navigation -->
-
-<nav id="mainNav">
-
-    <a href="#top">Home</a>
-
-    <a href="#products"
-       class="nav-category-filter"
-       data-filter="mobiles">
-        Mobiles
-    </a>
-
-    <a href="#best-sellers"
-       class="nav-category-filter"
-       data-filter="electronics">
-        Electronics
-    </a>
-
-    <a href="#deals"
-       class="nav-category-filter"
-       data-filter="accessories">
-        Accessories
-    </a>
-
-    <a href="#deals"
-       class="nav-category-filter"
-       data-filter="grocery">
-        Grocery
-    </a>
-
-    <a href="#deals">Deals</a>
-
-    <a href="#contact">Contact</a>
-
-    <a href="#wishlist-products"
-       id="mobileWishlistLink"
-       class="mobile-nav-extra">
-        ❤️ Wishlist
-    </a>
-
-    <a href="#"
-       class="mobile-nav-extra">
-        👤 Account
-    </a>
-
-</nav>
-
-    <!-- Desktop Header Icons -->
-
-    <div class="header-icons">
-
-        <a href="#wishlist-products" id="wishlistLink">
-            ❤️ Wishlist (<span id="wishlistCount">0</span>)
-        </a>
-
-        <a href="#" id="cartLink">
-            🛒 Cart (<span id="cartCount">0</span>)
-        </a>
-
-        <a href="#">
-            👤 Account
-        </a>
-
-    </div>
-
-</header>
-
-
-<!-- Hero Section -->
-
-<section class="hero">
-
-    <div class="slider">
-
-        <img src="images/banners/banner1.jpg"
-             class="slide active"
-             alt="Latest Smartphones Sale">
-
-        <img src="images/banners/banner2.jpg"
-             class="slide"
-             alt="Electronics Sale">
-
-        <img src="images/banners/banner3.jpg"
-             class="slide"
-             alt="Home and Kitchen Sale">
-
-    </div>
-
-    <button type="button"
-            class="slider-btn prev"
-            aria-label="Previous banner">
-        &#10094;
-    </button>
-
-    <button type="button"
-            class="slider-btn next"
-            aria-label="Next banner">
-        &#10095;
-    </button>
-
-    <div class="slider-dots">
-        <span class="dot active"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-    </div>
-
-</section>
-<!-- ===== PRICE HISTORY CHECKER ===== -->
-
-<section class="price-checker">
-
-    <div class="price-checker-box">
-
-        <h2>📉 Check Price History</h2>
-<div class="tracker-status">
-    <span class="status-dot"></span>
-    Price Tracker V2
-</div>
-        <p>
-            Paste an Amazon product link to check its price history
-            and find the best buying time.
-        </p>
-
-        <div class="price-search">
-
-            <input type="url"
-                   id="priceHistoryUrl"
-                   placeholder="Paste Amazon product link here...">
-
-            <button type="button"
-                    id="checkPriceBtn">
-                Check Price History
-            </button>
-
+    <section id="catalog">
+      <div class="toolbar">
+        <div>
+          <h2 id="sectionTitle">Best Deals on P3S Smart Store</h2>
+          <div class="toolbar-sub tabular" id="resultCount">Showing 25 products</div>
         </div>
+        <div class="toolbar-right">
+          <button class="toggle-btn" id="verifiedToggle" onclick="toggleVerified()">Verified Only</button>
+          <select class="sort-select" id="sortSelect" onchange="render()">
+            <option value="popular">Popularity</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="rating">Customer Rating</option>
+            <option value="discount">Biggest Discount</option>
+          </select>
+        </div>
+      </div>
 
-   <small>
-    💡 Track prices • Compare deals • Shop smarter
-    <br>
-    Full Amazon product URL supported • Short affiliate links coming soon
-</small>
+      <div id="productGrid" class="grid"></div>
+    </section>
+  </main>
 
-<div id="priceHistoryResult" class="price-history-result">
-</div>
-        <!-- ===== V2 PRICE SUMMARY ===== -->
-
-<div class="v2-price-summary" id="v2PriceSummary" style="display:none;">
-    <div class="v2-price-item">
-        <span>Current Price</span>
-        <strong id="v2CurrentPrice">—</strong>
+  <!-- Product Detail Modal -->
+  <div class="overlay" id="detailOverlay" onclick="closeDetail()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeDetail()" aria-label="Close">✕</button>
+      <div id="detailContent"></div>
     </div>
+  </div>
 
-    <div class="v2-price-item">
-        <span>Lowest Price</span>
-        <strong id="v2LowestPrice">—</strong>
+  <!-- Saved Deals Drawer -->
+  <div class="overlay drawer-mode" id="wishOverlay" onclick="closeWishlist()">
+    <div class="drawer" onclick="event.stopPropagation()">
+      <div class="drawer-hdr">
+        <span>Saved Deals (<span id="wishCountDrawer">0</span>)</span>
+        <button style="border:none;background:none;font-size:18px" onclick="closeWishlist()">✕</button>
+      </div>
+      <div class="drawer-body" id="wishBody"></div>
     </div>
+  </div>
 
-    <div class="v2-price-item">
-        <span>Highest Price</span>
-        <strong id="v2HighestPrice">—</strong>
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    <div class="ftr-inner">
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><button onclick="setCat('mobiles')">Mobiles</button></li>
+          <li><button onclick="setCat('electronics')">Electronics</button></li>
+          <li><button onclick="setCat('grocery')">Grocery</button></li>
+          <li><button onclick="setCat('home')">Home &amp; Kitchen</button></li>
+          <li><button onclick="setCat('travel')">Travel</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick Access</h4>
+        <ul>
+          <li><button onclick="resetStore()">All Deals</button></li>
+          <li><button onclick="openWishlist()">Saved Deals</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow Daily Deals</h4>
+        <p style="margin-bottom:12px;color:#94a3b8">Join our official WhatsApp channel for instant price drops and offers.</p>
+        <a class="btn-wa" href="https://whatsapp.com/channel/0029VbDO46qFSAt75u4R0B3F" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:8px 14px;font-size:12.5px">Join WhatsApp Channel</a>
+      </div>
+      <div>
+        <h4>P3S Smart Store</h4>
+        <p style="color:#94a3b8">Curated deals across mobiles, electronics, accessories, grocery, home decor, and travel.</p>
+      </div>
     </div>
-
-    <div class="v2-price-item">
-        <span>Last Updated</span>
-        <strong id="v2LastUpdated">—</strong>
+    <div class="ftr-bottom">
+      <div class="ftr-bottom-inner">
+        <span>© 2026 P3S Smart Store. All rights reserved.</span>
+        <span>Affiliate disclosure: Product links redirect to Amazon India.</span>
+      </div>
     </div>
+  </footer>
 
-</div>
-       <p class="v2-data-status"
-   id="v2DataStatus"
-   style="display:none;">
-    🔌 Live price data source not connected yet.
-</p>
-<div id="priceChartBox"
-     class="price-chart-box"
-     style="display:none;">
+  <script>
+    const CATS = ["all","mobiles","electronics","accessories","grocery","home","travel","fashion"];
+    const CAT_LABELS = { all:"All Deals", mobiles:"Mobiles", electronics:"Electronics", accessories:"Accessories", grocery:"Grocery", home:"Home & Kitchen", travel:"Travel", fashion:"Fashion" };
 
-    <h3>📈 Price History</h3>
+    const PRODUCTS = [
+      { id:"realme-p4-pro", name:"Realme P4 Pro 5G (8GB + 256GB)", brand:"Realme", cat:"mobiles", price:24999, mrp:31999, rating:4.7, reviews:4820, verified:true, img:"images/products/realme-p4pro.jpg", url:"https://link.amazon/B0cEOKWhq", desc:"Featured 5G smartphone deal with 8GB RAM and 256GB storage." },
+      { id:"iqoo-z11x", name:"iQOO Z11x 5G (8GB + 128GB)", brand:"iQOO", cat:"mobiles", price:18999, mrp:22999, rating:4.6, reviews:3910, verified:true, img:"images/products/iqoo-z11x.jpg", url:"https://amzn.to/4wzdoy6", desc:"Value-packed 5G performance smartphone curated by P3S Smart Store." },
+      { id:"oneplus-nord-ce6", name:"OnePlus Nord CE6 Lite 5G (8GB + 256GB)", brand:"OnePlus", cat:"mobiles", price:29999, mrp:32999, rating:4.6, reviews:5120, verified:true, img:"images/products/oneplus-nord-ce6-lite.jpg", url:"https://link.amazon/B0fRSSOEx", desc:"Sleek OnePlus 5G smartphone with 256GB storage." },
+      { id:"boat-airdopes", name:"boAt Airdopes Joy Wireless Earbuds", brand:"boAt", cat:"accessories", price:1499, mrp:2999, rating:4.0, reviews:12450, verified:true, img:"images/products/boat-earbuds.jpg", url:"https://amzn.to/4yR7PwF", desc:"Compact true wireless earbuds with clear audio and deep bass." },
+      { id:"samsung-43-tv", name:'Samsung 108 cm (43") Full HD Smart LED TV', brand:"Samsung", cat:"electronics", price:22990, mrp:27500, rating:4.1, reviews:6430, verified:true, img:"images/products/samsung-43-fhd-smart-tv.jpg", url:"https://link.amazon/B04qtONIG", desc:"43-inch Full HD Smart LED TV with streaming apps and slim bezel." },
+      { id:"lg-9kg-wm", name:"LG 9 Kg 5 Star AI Direct Drive Front Load Washing Machine", brand:"LG", cat:"electronics", price:40989, mrp:53990, rating:4.3, reviews:2890, verified:true, img:"images/products/lg-9kg-front-load-washing-machine.jpg", url:"https://link.amazon/B0dVTPD01", desc:"9 Kg 5 Star front-load washing machine with AI Direct Drive." },
+      { id:"safari-single", name:"Safari Pentagon Pro 8 Wheels Trolley Bag", brand:"Safari", cat:"travel", price:1899, mrp:4999, rating:4.5, reviews:3150, verified:true, img:"images/products/safari-pentagon-pro.jpg", url:"https://link.amazon/B01Wmifog", desc:"Durable hard-shell trolley bag with 360-degree 8-wheel mobility." },
+      { id:"safari-set3", name:"Safari Pentagon Pro Set of 3 Trolley Bags (Cabin + Medium + Large)", brand:"Safari", cat:"travel", price:4299, mrp:33997, rating:4.1, reviews:4210, verified:true, img:"images/products/safari-pentagon-pro-set3.jpg", url:"https://link.amazon/B0fHJiyOL", desc:"Complete family luggage set: Cabin, Medium, and Large." },
+      { id:"avogro-kaju", name:"Avogro Premium Cashews (Whole Natural Kaju) 1KG", brand:"Avogro", cat:"grocery", price:829, mrp:1199, rating:5.0, reviews:1640, verified:true, img:"https://m.media-amazon.com/images/I/81z0xrah-ZL._SL1500_.jpg", url:"https://www.amazon.in/dp/B0HNLMJ3RM?tag=technotalk07-21", desc:"Whole natural crunchy cashews packed fresh." },
+      { id:"tata-almonds", name:"Tata Sampann Pure California Almonds (Badam) 500g", brand:"Tata Sampann", cat:"grocery", price:739, mrp:899, rating:4.3, reviews:3820, verified:true, img:"images/products/tata-sampann-almonds-500g.jpg", url:"https://link.amazon/B0cl1yZK7", desc:"Pure 100% California almonds rich in natural nutrients." },
+      { id:"highfresh-anjeer", name:"HighFresh Premium Afghani Anjeer (Dried Figs) 1KG", brand:"HighFresh", cat:"grocery", price:336, mrp:999, rating:5.0, reviews:1920, verified:true, img:"images/products/highfresh-anjeer-1kg.jpg", url:"https://link.amazon/B05jivHDR", desc:"Naturally sweet dried Afghani figs 1 KG value pack." },
+      { id:"dettol-dishwash", name:"Dettol Dishwash Liquid & Kitchen Gel 1500ml", brand:"Dettol", cat:"grocery", price:158, mrp:275, rating:4.4, reviews:5490, verified:true, img:"images/products/dettol-dishwash-1500ml.jpg", url:"https://link.amazon/B02GRoT4b", desc:"Grease-cutting dishwash liquid gel 1500ml economy pack." },
+      { id:"godrej-fab-5l", name:"Godrej Fab Liquid Detergent Refill Pouch 5L", brand:"Godrej", cat:"grocery", price:525, mrp:599, rating:4.3, reviews:4120, verified:true, img:"images/products/godrej-fab-5l.jpg", url:"https://link.amazon/B0c6fyKmJ", desc:"5L liquid detergent refill pouch for front and top-load machines." },
+      { id:"wakefit-mattress", name:"Wakefit ShapeSense Orthopedic Memory Foam Mattress (King, 75x72x8)", brand:"Wakefit", cat:"home", price:12567, mrp:24832, rating:4.4, reviews:8910, verified:true, img:"images/products/wakefit-mattress.jpg", url:"https://link.amazon/B052ams0F", desc:"Orthopedic memory foam king-size mattress for restful sleep." },
+      { id:"dh-wall-clock", name:"Daniel Hechter Paris Wall Clock", brand:"Daniel Hechter", cat:"home", price:1199, mrp:1999, rating:4.5, reviews:1140, verified:true, img:"images/products/wall-clock.jpg", url:"https://amzn.to/4bs8IBQ", desc:"Classic modern wall clock with silent sweep movement." },
+      { id:"deer-lamp", name:"3D Deer Crystal Ball Night Lamp with Wooden Base", brand:"Home Decor", cat:"home", price:179, mrp:999, rating:4.1, reviews:2340, verified:true, img:"images/products/3d-crystal-ball-deer-night-lamp.jpg", url:"https://link.amazon/B02fHQjC6", desc:"Warm glowing 3D laser-engraved crystal ball night lamp." },
+      { id:"jharokha-diya", name:"CraftVatika Diwali LED Jharokha Diya Set of 5", brand:"CraftVatika", cat:"home", price:449, mrp:499, rating:5.0, reviews:820, verified:false, img:"images/products/jharokha-diya-set.jpg", url:"https://link.amazon/B0c5nBBze", desc:"Handcrafted wooden jharokha wall hanging LED diya set." },
+      { id:"wall-mirror", name:"Amazon Basics Wood Wall Mirror", brand:"Amazon Basics", cat:"home", price:929, mrp:1899, rating:4.1, reviews:1580, verified:true, img:"images/products/amazon-product-2.jpg", url:"https://link.amazon/B00LqLkcj", desc:"Clean framed wooden wall mirror with mounting hardware." },
+      { id:"durga-polystone", name:"Durga Devi Mata Rani Sherawali Mata Idol - 6 Inch (Antique Silver)", brand:"Home Decor", cat:"home", price:699, mrp:1499, rating:4.4, reviews:910, verified:false, img:"images/products/durga-murti.png", url:"https://link.amazon/B0i4wryNx", desc:"Detailed 6-inch antique silver polystone idol." },
+      { id:"kamdhenu-idol", name:'Kamdhenu Cow & Calf Idol – Gold & Silver Plated (2.7")', brand:"Pooja Decor", cat:"home", price:999, mrp:2199, rating:4.5, reviews:740, verified:false, img:"images/products/kamdhenu-cow-calf-idol.jpg", url:"https://link.amazon/B0d3d6dLZ", desc:"Gold and silver plated Kamdhenu cow and calf idol." },
+      { id:"laxmi-ganesh", name:'INDICAST Brass Laxmi Ganesh Idol Set (2")', brand:"INDICAST", cat:"home", price:850, mrp:3999, rating:4.6, reviews:1120, verified:true, img:"images/products/lakshmi-ganesh-brass-idol.jpg", url:"https://link.amazon/B0j77nsRQ", desc:"Handcrafted solid brass Laxmi Ganesh idol pair." },
+      { id:"akhand-diya", name:"Ekhasa Pure Brass Akhand Jyot Diya with Glass Cover (Large)", brand:"Ekhasa", cat:"home", price:835, mrp:3299, rating:4.1, reviews:1490, verified:true, img:"images/products/brass-akhand-diya-glass.jpg", url:"https://link.amazon/B0cwgTmoz", desc:"Traditional pure brass Akhand Jyot diya with glass cover." },
+      { id:"ekhasa-durga", name:"Ekhasa 100% Pure Brass Durga Maa Idol – Sherawali Mata", brand:"Ekhasa", cat:"home", price:949, mrp:1699, rating:4.7, reviews:680, verified:true, img:"images/products/durga-maa-brass-idol-small.jpg", url:"https://link.amazon/B07buS6ui", desc:"Intricately finished 100% pure brass Durga Maa idol." },
+      { id:"durga-lion", name:'Brass Durga Maa on Lion Idol – Sherawali Mata (4")', brand:"Pooja Decor", cat:"home", price:2290, mrp:5899, rating:4.0, reviews:410, verified:false, img:"images/products/durga-maa-idol-on-lion.jpg", url:"https://link.amazon/B0isdrJUW", desc:"Statement 4-inch brass idol of Durga Maa seated on a lion." },
+      { id:"zoro-belt", name:"ZORO Men's Vegan Leather Belt", brand:"ZORO", cat:"fashion", price:169, mrp:349, rating:3.6, reviews:3180, verified:false, img:"images/products/zoro-belt.jpg", url:"https://link.amazon/B0g1gs20h", desc:"Everyday men's formal and casual vegan leather belt." }
+    ];
 
-    <div class="price-chart-placeholder">
-    <canvas id="priceHistoryChart"></canvas>
-</div>
+    let activeCat = "all";
+    let verifiedOnly = false;
+    let wish = JSON.parse(localStorage.getItem("p3s_wish_v2") || "[]");
 
-</div>
-<div id="savedAlertBox"
-     class="saved-alert-box"
-     style="display:none;">
-</div>
+    const inr = n => "₹" + n.toLocaleString("en-IN");
+    const disc = p => p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
 
-</div>
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
 
-</section>
-    
-<!-- Categories -->
+    function saveWish() {
+      localStorage.setItem("p3s_wish_v2", JSON.stringify(wish));
+      document.getElementById("wishCount").textContent = wish.length;
+      document.getElementById("wishCountDrawer").textContent = wish.length;
+    }
 
-<section class="categories">
+    function toggleWish(id) {
+      const exists = wish.includes(id);
+      wish = exists ? wish.filter(x => x !== id) : [...wish, id];
+      saveWish(); render();
+      toast(exists ? "Removed from saved deals" : "Saved deal for later");
+    }
 
-    <h2>Shop by Category</h2>
+    function setCat(c) {
+      activeCat = c; renderCats(); render();
+      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+    }
 
-    <div class="category-grid">
+    function toggleVerified() {
+      verifiedOnly = !verifiedOnly;
+      document.getElementById("verifiedToggle").classList.toggle("active", verifiedOnly);
+      render();
+    }
 
-      <a href="#products"
-   class="category-link"
-   data-filter="mobiles">
-    <div class="card">
-        <i class="fa-solid fa-mobile-screen-button"></i>
-        <h3>Mobiles</h3>
-    </div>
-</a>
+    function resetStore() {
+      document.getElementById("searchInput").value = "";
+      activeCat = "all"; verifiedOnly = false;
+      document.getElementById("verifiedToggle").classList.remove("active");
+      document.getElementById("sortSelect").value = "popular";
+      renderCats(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-      <a href="#deals"
-   class="category-link"
-   data-filter="accessories">
-    <div class="card">
-        <i class="fa-solid fa-headphones"></i>
-        <h3>Accessories</h3>
-    </div>
-</a>
+    function renderCats() {
+      document.getElementById("catBar").innerHTML = CATS.map(c =>
+        `<button class="cat-btn ${activeCat===c?'active':''}" onclick="setCat('${c}')">${CAT_LABELS[c]}</button>`
+      ).join("");
+    }
 
-      <a href="#best-sellers"
-   class="category-link"
-   data-filter="electronics">
-    <div class="card">
-        <i class="fa-solid fa-laptop"></i>
-        <h3>Electronics</h3>
-    </div>
-</a>
+    function onSearchInput() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const box = document.getElementById("suggestList");
+      render();
+      if (!q) { box.classList.remove("open"); return; }
+      const hits = PRODUCTS.filter(p => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)).slice(0, 5);
+      if (!hits.length) { box.classList.remove("open"); return; }
+      box.innerHTML = hits.map(p =>
+        `<button class="suggest-item" onclick="openDetail('${p.id}');hideSuggest()"><span class="suggest-name">${p.name}</span><span class="suggest-price tabular">${inr(p.price)}</span></button>`
+      ).join("");
+      box.classList.add("open");
+    }
 
-      <a href="#deals"
-   class="category-link"
-   data-filter="home-kitchen">
-    <div class="card">
-        <i class="fa-solid fa-house"></i>
-        <h3>Home & Kitchen</h3>
-    </div>
-</a>
-<a href="#deals"
-   class="category-link"
-   data-filter="grocery">
+    function hideSuggest() { document.getElementById("suggestList").classList.remove("open"); }
+    document.addEventListener("click", e => { if (!document.getElementById("searchWrap").contains(e.target)) hideSuggest(); });
 
-    <div class="card">
-        <i class="fa-solid fa-basket-shopping"></i>
-        <h3>Grocery</h3>
-    </div>
+    function render() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sort = document.getElementById("sortSelect").value;
+      let list = PRODUCTS.filter(p =>
+        (activeCat === "all" || p.cat === activeCat) &&
+        (!verifiedOnly || p.verified) &&
+        (!q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.cat.includes(q))
+      );
+      if (sort === "low") list.sort((a,b) => a.price - b.price);
+      else if (sort === "high") list.sort((a,b) => b.price - a.price);
+      else if (sort === "rating") list.sort((a,b) => b.rating - a.rating);
+      else if (sort === "discount") list.sort((a,b) => disc(b) - disc(a));
+      else list.sort((a,b) => b.reviews - a.reviews);
 
-</a>
-    </div>
+      document.getElementById("sectionTitle").textContent = q ? `Results for "${q}"` : (activeCat === "all" ? "Best Deals on P3S Smart Store" : CAT_LABELS[activeCat]);
+      document.getElementById("resultCount").textContent = `Showing ${list.length} ${list.length===1?"product":"products"}`;
 
-</section>
+      const grid = document.getElementById("productGrid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><h3>No matching deals found</h3><p style="margin:6px 0 14px;color:#64748b">Try clearing your search or switching category.</p><button class="btn-yellow" onclick="resetStore()">Reset Filters</button></div>`;
+        return;
+      }
 
-<!-- No Search Results -->
-
-<div id="noResults"
-     style="display:none; text-align:center; padding:30px;">
-
-    <h2>❌ No Products Found</h2>
-
-    <p>Try searching for:</p>
-
-    <p>
-        <strong>Realme, Mirror, Belt, boAt</strong>
-    </p>
-
-    <button type="button"
-            id="clearSearch"
-            class="clear-search-btn">
-        Clear Search
-    </button>
-
-</div>
-
-
-<!-- Wishlist Products -->
-
-<section class="products"
-         id="wishlist-products"
-         style="display:none;">
-
-    <h2>❤️ My Wishlist</h2>
-
-    <div class="product-grid" id="wishlistContainer">
-    </div>
-
-</section>
-
-
-<div id="categoryBack"
-     style="display:none; text-align:center; padding:20px;">
-
-    <button type="button"
-            id="categoryBackBtn"
-            class="clear-search-btn">
-        ← Back to All Products
-    </button>
-
-</div>
-
-
-<!-- Featured Products -->
-
-<section class="products" id="products">
-
-    <h2>🔥 Featured Products</h2>
-    <div class="product-grid">
-
-        <!-- Realme P4 Pro -->
-
-       <div class="product-card"
-     data-product-id="realme-p4-pro"
-     data-name="Realme P4 Pro 5G (8GB + 256GB)"
-     data-category="mobiles"
-     data-keywords="mobile smartphone phone 5g realme snapdragon"
-     data-price="24999"
-     data-image="images/products/realme-p4pro.jpg"
-     data-link="https://link.amazon/B0cEOKWhq">
-
-            <span class="badge">20% OFF</span>
-
-            <div class="wishlist">❤️</div>
-
-            <img src="images/products/realme-p4pro.jpg"
-                 alt="Realme P4 Pro">
-
-            <div class="product-info">
-
-                <h3 class="product-title">
-                    Realme P4 Pro 5G (8GB + 256GB)
-                </h3>
-
-                <div class="rating">
-                    ⭐⭐⭐⭐⭐ (4.7)
-                </div>
-
-                <p class="price">
-                    ₹24,999
-                    <span class="old-price">₹31,999</span>
-                </p>
-
-                <p class="discount">
-                    Save ₹7,000
-                </p>
-<div class="product-specs">
-    <p>⚡ Snapdragon 7 Gen 4 • 8GB + 256GB</p>
-    <p>🔋 7000mAh • 80W Charge • 144Hz Display</p>
-    <p>📸 108MP Camera • IP65 Protection</p>
-</div>
-                <button type="button" class="add-cart-btn">
-                    🛒 Add to Cart
-                </button>
-
-                <a href="https://link.amazon/B0cEOKWhq"
-                   target="_blank"
-                   rel="nofollow sponsored noopener"
-                   class="buy-btn">
-                    Buy on Amazon
-                </a>
-
+      grid.innerHTML = list.map(p => `
+        <article class="card">
+          <div class="card-img" onclick="openDetail('${p.id}')">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.opacity='0.2'" />
+            <button class="wish-btn" onclick="event.stopPropagation();toggleWish('${p.id}')" aria-label="Save deal">${wish.includes(p.id) ? "❤️" : "🤍"}</button>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>${p.brand}</span>
+              ${p.verified ? `<span class="verified">Verified Deal</span>` : ""}
             </div>
-
-        </div>
-<!-- Durga Devi Mata Rani Sherawali Mata Idol - 6 Inch Polystone Statue (Antique Silver) -->
-
-<div class="product-card"
-     data-product-id="durga-devi-mata-rani"
-     data-name="Durga Devi Mata Rani Sherawali Mata Idol - 6 Inch Polystone Statue (Antique Silver)"
-     data-category="home-kitchen"
-     data-keywords="durga mata murti idol statue puja home decor sherawali vastu gift"
-     data-price="699"
-     data-image="images/products/durga-murti.png"
-     data-link="https://link.amazon/B0i4wryNx">
-
-    <span class="badge">53% OFF</span>
-
-    <div class="wishlist">❤️</div>
-
-    <img src="images/products/durga-murti.png" alt="Durga Devi Mata Rani Sherawali Mata Idol - 6 Inch Polystone Statue (Antique Silver)">
-
-    <div class="product-info">
-
-        <h3 class="product-title">Durga Devi Mata Rani Sherawali Mata Idol - 6 Inch Polystone Statue (Antique Silver)</h3>
-
-        <div class="rating">⭐⭐⭐⭐ (4.4)</div>
-
-        <p class="price">
-            ₹699
-            <span class="old-price">₹1,499</span>
-        </p>
-
-        <p class="discount">Save ₹800</p>
-
-        <div class="product-specs">
-            <p>🪔 6 Inch Height • Polystone Material</p>
-            <p>✨ Antique Silver Finish • Warrior Pose on Tiger</p>
-            <p>🏠 Home, Office aur Puja Room ke liye</p>
-        </div>
-
-        <button type="button" class="add-cart-btn">🛒 Add to Cart</button>
-
-        <a href="https://link.amazon/B0i4wryNx"
-           target="_blank"
-           rel="nofollow sponsored noopener"
-           class="buy-btn">Buy on Amazon</a>
-
-    </div>
-
-</div>
-
-        <!-- iQOO Z11x -->
-
-       <div class="product-card"
-     data-product-id="iqoo-z11x"
-     data-name="iQOO Z11x 5G (8GB + 128GB)"
-     data-category="mobiles"
-     data-keywords="mobile smartphone phone 5g iqoo z11x dimensity gaming"
-     data-price="18999"
-     data-image="images/products/iqoo-z11x.jpg"
-     data-link="https://amzn.to/4wzdoy6">
-            <span class="badge badge-new">New</span>
-
-            <div class="wishlist">❤️</div>
-
-            <img src="images/products/iqoo-z11x.jpg"
-                 alt="iQOO Z11x 5G">
-
-            <div class="product-info">
-
-                <h3 class="product-title">
-                    iQOO Z11x 5G (8GB + 128GB)
-                </h3>
-
-                <div class="rating">
-                    ⭐⭐⭐⭐⭐ (4.6)
-                </div>
-
-                <p class="price">
-                    ₹18,999
-                </p>
-<div class="product-specs">
-    <p>⚡ Dimensity 7400-Turbo • 8GB + 128GB</p>
-    <p>🔋 7200mAh Battery • 5G</p>
-    <p>🎮 Powerful Performance</p>
-</div>
-                <button type="button" class="add-cart-btn">
-                    🛒 Add to Cart
-                </button>
-
-                <a href="https://amzn.to/4wzdoy6"
-                   target="_blank"
-                   rel="nofollow sponsored noopener"
-                   class="buy-btn">
-                    Buy on Amazon
-                </a>
-
+            <h3 class="card-title" onclick="openDetail('${p.id}')">${p.name}</h3>
+            <div class="rating-row">
+              <span class="star-badge tabular">${p.rating.toFixed(1)} ★</span>
+              <span class="tabular">${p.reviews.toLocaleString("en-IN")} reviews</span>
             </div>
-
-        </div>
-
-
-        <!-- Wall Clock -->
-
-       <div class="product-card"
-     data-product-id="daniel-hechter-wall-clock"
-     data-name="Daniel Hechter Paris Wall Clock"
-     data-category="home-kitchen"
-     data-keywords="wall clock clock home kitchen decor decoration silent sweep daniel hechter"
-     data-price="1199"
-     data-image="images/products/wall-clock.jpg"
-     data-link="https://amzn.to/4bs8IBQ">
-            <span class="badge badge-bestseller">Best Seller</span>
-
-            <div class="wishlist">❤️</div>
-
-            <img src="images/products/wall-clock.jpg"
-                 alt="Daniel Hechter Paris Wall Clock">
-
-            <div class="product-info">
-
-                <h3 class="product-title">
-                    Daniel Hechter Paris Wall Clock
-                </h3>
-
-                <div class="rating">
-                    ⭐⭐⭐⭐⭐ (4.5)
-                </div>
-
-                <p class="price">
-                    ₹1,199
-                </p>
-
-                <button type="button" class="add-cart-btn">
-                    🛒 Add to Cart
-                </button>
-
-                <a href="https://amzn.to/4bs8IBQ"
-                   target="_blank"
-                   rel="nofollow sponsored noopener"
-                   class="buy-btn">
-                    Buy on Amazon
-                </a>
-
+            <div class="price-row tabular">
+              <span class="price">${inr(p.price)}</span>
+              ${p.mrp > p.price ? `<span class="mrp">${inr(p.mrp)}</span><span class="off">${disc(p)}% off</span>` : ""}
             </div>
-
-        </div>
-
-
-        <!-- boAt Earbuds -->
-
-       <div class="product-card"
-     data-product-id="boat-airdopes-joy-featured"
-     data-name="boAt Airdopes Joy Wireless Earbuds"
-     data-category="accessories electronics"
-     data-keywords="boat airdopes joy earbuds earphones headphones wireless bluetooth audio tws accessories"
-     data-price="1499"
-     data-image="images/products/boat-earbuds.jpg"
-    data-link="https://amzn.to/4yR7PwF">
-            <span class="badge">Hot Deal</span>
-
-            <div class="wishlist">❤️</div>
-
-            <img src="images/products/boat-earbuds.jpg"
-                 alt="boAt Airdopes Joy Wireless Earbuds">
-
-            <div class="product-info">
-
-                <h3 class="product-title">
-                    boAt Airdopes Joy Wireless Earbuds
-                </h3>
-
-                <div class="rating">
-                    ⭐⭐⭐⭐☆ (4.0)
-                </div>
-
-                <p class="price">
-                    ₹1,499
-                    <span class="old-price">₹2,999</span>
-                </p>
-
-                <p class="discount">
-                    Save ₹1,500
-                </p>
-
-                <button type="button" class="add-cart-btn">
-                    🛒 Add to Cart
-                </button>
-
-                <a href="https://amzn.to/4yR7PwF"
-                   target="_blank"
-                   rel="nofollow sponsored noopener"
-                   class="buy-btn">
-                    Buy on Amazon
-                </a>
-
+            <div class="card-note">Amazon India · Check live price</div>
+            <div class="card-btns">
+              <a class="btn-grab" href="${p.url}" target="_blank" rel="noopener noreferrer sponsored">Grab Deal</a>
+              <button class="btn-details" onclick="openDetail('${p.id}')">Details</button>
             </div>
+          </div>
+        </article>
+      `).join("");
+    }
 
-        </div>
-
-        <!-- Samsung 43 inch FHD Smart TV -->
-
-        <div class="product-card"
-             data-product-id="samsung-43-fhd-smart-tv-ua43f5550"
-             data-name="Samsung 108 cm (43 inches) FHD Smart LED TV UA43F5550FUXXL"
-             data-category="electronics"
-             data-keywords="samsung 43 inch smart tv led tv full hd fhd television hdr10 knox alexa bixby airplay wifi bluetooth 20w 5 star electronics ua43f5550"
-             data-price="22990"
-             data-image="images/products/samsung-43-fhd-smart-tv.jpg"
-             data-link="https://link.amazon/B04qtONIG">
-
-            <span class="badge">16% OFF</span>
-
-            <div class="wishlist">❤️</div>
-
-            <img src="images/products/samsung-43-fhd-smart-tv.jpg"
-                 alt="Samsung 43 inch Full HD Smart LED TV"
-                 onerror="this.onerror=null;this.src='images/logo.png';">
-
-            <div class="product-info">
-
-                <h3 class="product-title">
-                    Samsung 108 cm (43") Full HD Smart LED TV
-                </h3>
-
-                <div class="rating">
-                    ⭐⭐⭐⭐☆ (4.1)
-                </div>
-
-                <p class="price">
-                    ₹22,990
-                    <span class="old-price">₹27,500</span>
-                </p>
-
-                <p class="discount">
-                    Save ₹4,510
-                </p>
-
-                <div class="product-specs">
-                    <p>📺 43" Full HD • HDR10+ • Knox Security</p>
-                    <p>🎙️ Alexa & Bixby Voice • Apple AirPlay</p>
-                    <p>📶 Wi-Fi • Bluetooth • 2 HDMI (eARC) • USB</p>
-                    <p>🔊 20W Sound • ⚡ 5 Star Energy • Free Installation</p>
-                </div>
-
-                <button type="button" class="add-cart-btn">
-                    🛒 Add to Cart
-                </button>
-
-                <a href="https://link.amazon/B04qtONIG"
-                   target="_blank"
-                   rel="nofollow sponsored noopener"
-                   class="buy-btn">
-                    Buy on Amazon
-                </a>
-
+    function openDetail(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const waText = encodeURIComponent(`${p.name} at ${inr(p.price)} — Check deal on Amazon: ${p.url}`);
+      document.getElementById("detailContent").innerHTML = `
+        <div class="modal-grid">
+          <div class="modal-img"><img src="${p.img}" alt="${p.name}" /></div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="font-size:12px;color:#64748b">${p.brand} · ${CAT_LABELS[p.cat]} ${p.verified ? "· <strong style='color:#2874f0'>Verified Deal</strong>" : ""}</div>
+            <h2 style="font-size:20px;line-height:1.3;padding-right:26px">${p.name}</h2>
+            <div class="rating-row" style="margin:0"><span class="star-badge tabular">${p.rating.toFixed(1)} ★</span><span>${p.reviews.toLocaleString("en-IN")} reviews</span></div>
+            <div class="price-row tabular" style="margin:0;padding:4px 0">
+              <span class="price" style="font-size:26px">${inr(p.price)}</span>
+              ${p.mrp > p.price ? `<span class="mrp" style="font-size:14px">${inr(p.mrp)}</span><span class="off" style="font-size:14px">${disc(p)}% off</span>` : ""}
             </div>
-
-        </div>
-
-        <!-- LG 9kg Front Load Washing Machine -->
-
-        <div class="product-card"
-             data-product-id="lg-9kg-front-load-fhp1209z5m"
-             data-name="LG 9 Kg 5 Star AI Direct Drive Steam Wi-Fi Front Load Washing Machine FHP1209Z5M"
-             data-category="home-kitchen electronics"
-             data-keywords="lg washing machine 9kg front load fully automatic 5 star ai direct drive steam wifi thinq 1200 rpm appliance home fhp1209z5m"
-             data-price="40989"
-             data-image="images/products/lg-9kg-front-load-washing-machine.jpg"
-             data-link="https://link.amazon/B0dVTPD01">
-
-            <span class="badge">24% OFF</span>
-
-            <div class="wishlist">❤️</div>
-
-            <img src="images/products/lg-9kg-front-load-washing-machine.jpg"
-                 alt="LG 9 Kg Front Load Washing Machine"
-                 onerror="this.onerror=null;this.src='images/logo.png';">
-
-            <div class="product-info">
-
-                <h3 class="product-title">
-                    LG 9 Kg 5 Star AI Direct Drive Front Load Washing Machine
-                </h3>
-
-                <div class="rating">
-                    ⭐⭐⭐⭐☆ (4.3)
-                </div>
-
-                <p class="price">
-                    ₹40,989
-                    <span class="old-price">₹53,990</span>
-                </p>
-
-                <p class="discount">
-                    Save ₹13,001
-                </p>
-
-                <div class="product-specs">
-                    <p>🧺 9 Kg • Fully Automatic • 5 Star Energy</p>
-                    <p>♨️ Hygiene Steam • 6 Motion DD • 1200 RPM</p>
-                    <p>📶 Wi-Fi ThinQ • 10 Yr Motor Warranty</p>
-                </div>
-
-                <button type="button" class="add-cart-btn">
-                    🛒 Add to Cart
-                </button>
-
-                <a href="https://link.amazon/B0dVTPD01"
-                   target="_blank"
-                   rel="nofollow sponsored noopener"
-                   class="buy-btn">
-                    Buy on Amazon
-                </a>
-
+            <p style="font-size:14px;color:#475569">${p.desc}</p>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+              <a class="btn-grab" style="height:42px;font-size:14px" href="${p.url}" target="_blank" rel="noopener noreferrer sponsored">Buy on Amazon ↗</a>
+              <div style="display:flex;gap:8px">
+                <a class="btn-wa" style="flex:1;text-align:center;padding:9px;font-size:13px" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+                <button class="btn-details" style="height:38px" onclick="toggleWish('${p.id}');openDetail('${p.id}')">${wish.includes(p.id) ? "Saved ❤️" : "Save 🤍"}</button>
+              </div>
             </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- Today's Deals -->
-
-<section class="products" id="deals">
-
-    <h2>🔥 Today's Deals</h2>
-
-    <div class="product-grid">
-        <!-- 3D Deer Crystal Ball Lamp -->
-
-<div class="product-card"
-     data-product-id="one94store-3d-deer-crystal-lamp"
-     data-name="One94Store 3D Engraved Deer Crystal Globe Lamp with Wooden Base"
-     data-category="home-kitchen accessories"
-     data-keywords="3d crystal ball lamp deer night light led usb wooden base table lamp bedroom decor gift diwali birthday home decor one94store"
-     data-price="179"
-     data-image="images/products/3d-crystal-ball-deer-night-lamp.jpg"
-     data-link="https://link.amazon/B02fHQjC6">
-
-    <span class="badge">82% OFF</span>
-
-    <div class="wishlist">❤️</div>
-
-    <img src="images/products/3d-crystal-ball-deer-night-lamp.jpg"
-         alt="3D Deer Crystal Ball Night Lamp"
-         onerror="this.onerror=null;this.src='images/logo.png';">
-
-    <div class="product-info">
-
-        <h3 class="product-title">
-            3D Deer Crystal Ball Night Lamp with Wooden Base
-        </h3>
-
-        <div class="rating">
-            ⭐⭐⭐⭐☆ (4.1)
-        </div>
-
-        <p class="price">
-            ₹179
-            <span class="old-price">₹999</span>
-        </p>
-
-        <p class="discount">
-            Save ₹820
-        </p>
-
-        <div class="product-specs">
-            <p>✨ 3D Engraved Crystal • Warm White LED</p>
-            <p>🔌 USB Powered • Wooden Base • 6 cm Ball</p>
-            <p>🎁 Perfect Gift • Bedroom & Office Décor</p>
-        </div>
-
-        <button type="button" class="add-cart-btn">
-            🛒 Add to Cart
-        </button>
-
-        <a href="https://link.amazon/B02fHQjC6"
-           target="_blank"
-           rel="nofollow sponsored noopener"
-           class="buy-btn">
-            Buy on Amazon
-        </a>
-
-    </div>
-
-</div>
-        <!-- Durga Devi Mata Rani Sherawali Mata Idol - 6 Inch Polystone Statue (Antique Silver) -->
-
-<div class="product-card"
-     data-product-id="durga-devi-mata-rani"
-     data-name="Durga Devi Mata Rani Sherawali Mata Idol - 6 Inch Polystone Statue (Antique Silver)"
-     data-category="home-kitchen"
-     data-keywords="durga mata murti idol statue puja home decor sherawali vastu gift"
-     data-price="699"
-     data-image="images/products/durga-murti.png"
-     data-link="https://link.amazon/B0i4wryNx">
-
-    <span class="badge">53% OFF</span>
-
-    <div class="wishlist">❤️</div>
-
-    <img src="images/products/durga-murti.png" alt="Durga Devi Mata Rani Sherawali Mata Idol - 6 Inch Polystone Statue (Antique Silver)">
-
-    <div class="product-info">
-
-        <h3 class="product-title">Durga Devi Mata Rani Sherawali Mata Idol - 6 Inch Polystone Statue (Antique Silver)</h3>
-
-        <div class="rating">⭐⭐⭐⭐ (4.4)</div>
-
-        <p class="price">
-            ₹699
-            <span class="old-price">₹1,499</span>
-        </p>
-
-        <p class="discount">Save ₹800</p>
-
-        <div class="product-specs">
-            <p>🪔 6 Inch Height • Polystone Material</p>
-            <p>✨ Antique Silver Finish • Warrior Pose on Tiger</p>
-            <p>🏠 Home, Office aur Puja Room ke liye</p>
-        </div>
-
-        <button type="button" class="add-cart-btn">🛒 Add to Cart</button>
-
-        <a href="https://link.amazon/B0i4wryNx"
-           target="_blank"
-           rel="nofollow sponsored noopener"
-           class="buy-btn">Buy on Amazon</a>
-
-    </div>
-
-</div>
-<!-- CraftVatika LED Jharokha Diya Set -->
-
-<div class="product-card"
-     data-product-id="craftvatika-jharokha-diya"
-     data-name="CraftVatika Diwali LED Jharokha Diya Set of 5 - Wooden Wall Hanging Decor"
-     data-category="home-kitchen"
-     data-keywords="diwali decoration jharokha diya led candles wall hanging wooden decor festive gift craftvatika"
-     data-price="449"
-     data-image="images/products/jharokha-diya-set.jpg"
-     data-link="https://link.amazon/B0c5nBBze">
-
-    <span class="badge">10% OFF</span>
-
-    <div class="wishlist">❤️</div>
-
-    <img src="images/products/jharokha-diya-set.jpg"
-         alt="CraftVatika LED Jharokha Diya Set of 5">
-
-    <div class="product-info">
-
-        <h3 class="product-title">
-            CraftVatika Diwali LED Jharokha Diya Set of 5 - Wooden Wall Hanging Decor
-        </h3>
-
-        <div class="rating">
-            ⭐⭐⭐⭐⭐ (5.0)
-        </div>
-
-        <p class="price">
-            ₹449
-            <span class="old-price">₹499</span>
-        </p>
-
-        <p class="discount">
-            Save ₹50
-        </p>
-
-        <div class="product-specs">
-            <p>🪔 Set of 5 • LED Candles</p>
-            <p>🪵 Traditional Wooden Jharokha • DIY Craft</p>
-            <p>🎁 Diwali Decor, Wall Hanging & Gifting</p>
-        </div>
-
-        <button type="button" class="add-cart-btn">
-            🛒 Add to Cart
-        </button>
-
-        <a href="https://link.amazon/B0c5nBBze"
-           target="_blank"
-           rel="nofollow sponsored noopener"
-           class="buy-btn">
-            Buy on Amazon
-        </a>
-
-    </div>
-
-</div>
-        <!-- elaris Kamdhenu Cow Idol -->
-
-<div class="product-card"
-     data-product-id="elaris-kamdhenu-cow-idol-gold-silver"
-     data-name="elaris 999 Silver Plated Kamdhenu Cow Idol Gold and Silver 2.7 Inch"
-     data-category="home-kitchen accessories"
-     data-keywords="kamdhenu cow calf idol murti gau mata silver plated gold pooja room mandir temple diwali gift housewarming home decor showpiece elaris"
-     data-price="999"
-     data-image="images/products/kamdhenu-cow-calf-idol.jpg"
-     data-link="https://link.amazon/B0d3d6dLZ">
-
-    <span class="badge">55% OFF</span>
-
-    <div class="wishlist">❤️</div>
-
-    <img src="images/products/kamdhenu-cow-calf-idol.jpg"
-         alt="Kamdhenu Cow and Calf Idol Gold and Silver Plated"
-         onerror="this.onerror=null;this.src='images/logo.png';">
-
-    <div class="product-info">
-
-        <h3 class="product-title">
-            Kamdhenu Cow &amp; Calf Idol – Gold &amp; Silver Plated (2.7")
-        </h3>
-
-        <div class="rating">
-            ⭐⭐⭐⭐⭐ (4.5)
-        </div>
-
-        <p class="price">
-            ₹999
-            <span class="old-price">₹2,199</span>
-        </p>
-
-        <p class="discount">
-            Save ₹1,200
-        </p>
-
-        <div class="product-specs">
-            <p>🐄 999 Silver Plated • Gold Accents</p>
-            <p>🪔 For Pooja Room, Mandir &amp; Office</p>
-            <p>🎁 Diwali &amp; Housewarming Gift</p>
-        </div>
-
-        <button type="button" class="add-cart-btn">
-            🛒 Add to Cart
-        </button>
-
-        <a href="https://link.amazon/B0d3d6dLZ"
-           target="_blank"
-           rel="nofollow sponsored noopener"
-           class="buy-btn">
-            Buy on Amazon
-        </a>
-
-    </div>
-
-</div>
-        <!-- INDICAST Brass Laxmi Ganesh Idol -->
-
-<div class="product-card"
-     data-product-id="indicast-brass-laxmi-ganesh-idol-2in"
-     data-name="INDICAST Brass Laxmi Ganesh Idol 2 Inch Set"
-     data-category="home-kitchen accessories"
-     data-keywords="laxmi ganesh lakshmi ganesha idol brass murti diwali pooja puja mandir temple car dashboard office gift housewarming indicast"
-     data-price="850"
-     data-image="images/products/lakshmi-ganesh-brass-idol.jpg"
-     data-link="https://link.amazon/B0j77nsRQ">
-
-    <span class="badge">79% OFF</span>
-
-    <div class="wishlist">❤️</div>
-
-    <img src="images/products/lakshmi-ganesh-brass-idol.jpg"
-         alt="INDICAST Brass Laxmi Ganesh Idol"
-         onerror="this.onerror=null;this.src='images/logo.png';">
-
-    <div class="product-info">
-
-        <h3 class="product-title">
-            INDICAST Brass Laxmi Ganesh Idol Set (2")
-        </h3>
-
-        <div class="rating">
-            ⭐⭐⭐⭐⭐ (4.6)
-        </div>
-
-        <p class="price">
-            ₹850
-            <span class="old-price">₹3,999</span>
-        </p>
-
-        <p class="discount">
-            Save ₹3,149
-        </p>
-
-        <div class="product-specs">
-            <p>🪔 Handcrafted Brass • Laxmi + Ganesh Pair</p>
-            <p>📏 Small 5 cm Height • Seated on Lotus</p>
-            <p>🎁 Diwali Pooja • Car Dashboard • Gifting</p>
-        </div>
-
-        <button type="button" class="add-cart-btn">
-            🛒 Add to Cart
-        </button>
-
-        <a href="https://link.amazon/B0j77nsRQ"
-           target="_blank"
-           rel="nofollow sponsored noopener"
-           class="buy-btn">
-            Buy on Amazon
-        </a>
-
-    </div>
-
-</div>
-        <!-- Ekhasa Brass Akhand Jyot Diya -->
-
-<div class="product-card"
-     data-product-id="ekhasa-brass-akhand-jyot-diya-large"
-     data-name="Ekhasa 100% Pure Brass Akhand Jyot Diya with Glass Cover 250ml"
-     data-category="home-kitchen accessories"
-     data-keywords="akhand diya jyot brass oil lamp glass cover borosilicate adjustable bati wick screw navratri diwali pooja deepam ekhasa 250ml 48 hours"
-     data-price="835"
-     data-image="images/products/brass-akhand-diya-glass.jpg"
-     data-link="https://link.amazon/B0cwgTmoz">
-
-    <span class="badge">75% OFF</span>
-
-    <div class="wishlist">❤️</div>
-
-    <img src="images/products/brass-akhand-diya-glass.jpg"
-         alt="Ekhasa Brass Akhand Jyot Diya with Glass Cover"
-         onerror="this.onerror=null;this.src='images/logo.png';">
-
-    <div class="product-info">
-
-        <h3 class="product-title">
-            Ekhasa Pure Brass Akhand Jyot Diya with Glass Cover (Large)
-        </h3>
-
-        <div class="rating">
-            ⭐⭐⭐⭐☆ (4.1)
-        </div>
-
-        <p class="price">
-            ₹835
-            <span class="old-price">₹3,299</span>
-        </p>
-
-        <p class="discount">
-            Save ₹2,464
-        </p>
-
-        <div class="product-specs">
-            <p>🪔 100% Pure Brass • Borosilicate Glass Cover</p>
-            <p>⏳ 250 ml Oil • Stays Lit up to 48 Hours</p>
-            <p>🔧 Adjustable Wick Screw • 2K+ bought/month</p>
-        </div>
-
-        <button type="button" class="add-cart-btn">
-            🛒 Add to Cart
-        </button>
-
-        <a href="https://link.amazon/B0cwgTmoz"
-           target="_blank"
-           rel="nofollow sponsored noopener"
-           class="buy-btn">
-            Buy on Amazon
-        </a>
-
-    </div>
-
-</div>
-        <!-- Ekhasa Pure Brass Durga Maa Idol -->
-
-<div class="product-card"
-     data-product-id="ekhasa-pure-brass-durga-maa-idol"
-     data-name="Ekhasa 100% Pure Brass Durga Maa Idol Sherawali Mata Murti"
-     data-category="home-kitchen accessories"
-     data-keywords="ekhasa durga maa idol pure brass murti sherawali mata rani lion navratri durga puja pooja room mandir car dashboard office desk gift home decor"
-     data-price="949"
-     data-image="images/products/durga-maa-brass-idol-small.jpg"
-     data-link="https://link.amazon/B07buS6ui">
-
-    <span class="badge">44% OFF</span>
-
-    <div class="wishlist">❤️</div>
-
-    <img src="images/products/durga-maa-brass-idol-small.jpg"
-         alt="Ekhasa Pure Brass Durga Maa Idol"
-         onerror="this.onerror=null;this.src='images/logo.png';">
-
-    <div class="product-info">
-
-        <h3 class="product-title">
-            Ekhasa 100% Pure Brass Durga Maa Idol – Sherawali Mata
-        </h3>
-
-        <div class="rating">
-            ⭐⭐⭐⭐⭐ (4.7)
-        </div>
-
-        <p class="price">
-            ₹949
-            <span class="old-price">₹1,699</span>
-        </p>
-
-        <p class="discount">
-            Save ₹750
-        </p>
-
-        <div class="product-specs">
-            <p>🔱 100% Pure Brass • Antique Gold Polish</p>
-            <p>🏆 Amazon's Choice • 150+ Reviews</p>
-            <p>🪔 Pooja Room, Car Dashboard &amp; Office Desk</p>
-        </div>
-
-        <button type="button" class="add-cart-btn">
-            🛒 Add to Cart
-        </button>
-
-        <a href="https://link.amazon/B07buS6ui"
-           target="_blank"
-           rel="nofollow sponsored noopener"
-           class="buy-btn">
-            Buy on Amazon
-        </a>
-
-    </div>
-
-</div>
-        <!-- Brass Durga Maa on Lion Idol -->
-
-<div class="product-card"
-     data-product-id="brass-durga-maa-lion-idol-4in"
-     data-name="Brass Durga Maa with Lion Idol Sherawali Mata Murti 4 Inch"
-     data-category="home-kitchen accessories"
-     data-keywords="durga maa idol brass murti sherawali mata rani lion statue navratri durga puja pooja room mandir temple gift home decor"
-     data-price="2290"
-     data-image="images/products/durga-maa-idol-on-lion.jpg"
-     data-link="https://link.amazon/B0isdrJUW">
-
-    <span class="badge">61% OFF</span>
-
-    <div class="wishlist">❤️</div>
-
-    <img src="images/products/durga-maa-idol-on-lion.jpg"
-         alt="Brass Durga Maa on Lion Idol"
-         onerror="this.onerror=null;this.src='images/logo.png';">
-
-    <div class="product-info">
-
-        <h3 class="product-title">
-            Brass Durga Maa on Lion Idol – Sherawali Mata (4")
-        </h3>
-
-        <div class="rating">
-            ⭐⭐⭐⭐☆ (4.0)
-        </div>
-
-        <p class="price">
-            ₹2,290
-            <span class="old-price">₹5,899</span>
-        </p>
-
-        <p class="discount">
-            Save ₹3,609
-        </p>
-
-        <div class="product-specs">
-            <p>🔱 Solid Brass • Gold Finish • 4 Inch</p>
-            <p>🦁 Maa Durga on Lion • Fine Detailing</p>
-            <p>🪔 Navratri, Pooja Room &amp; Gifting</p>
-        </div>
-
-        <button type="button" class="add-cart-btn">
-            🛒 Add to Cart
-        </button>
-
-        <a href="https://link.amazon/B0isdrJUW"
-           target="_blank"
-           rel="nofollow sponsored noopener"
-           class="buy-btn">
-            Buy on Amazon
-        </a>
-
-    </div>
-
-</div>
-        <!-- Dettol Dishwash Liquid 1500ml -->
-
-<div class="product-card"
-     data-product-id="dettol-dishwash-1500ml"
-     data-name="Dettol Dishwash Liquid and Kitchen Gel 1500ml"
-     data-category="grocery home-kitchen"
-     data-keywords="dettol dishwash liquid kitchen gel lemon fragrance tough grease germs refill pack 1500ml grocery household cleaning"
-     data-price="158"
-     data-image="images/products/dettol-dishwash-1500ml.jpg"
-     data-link="https://link.amazon/B02GRoT4b">
-
-    <span class="badge">43% OFF</span>
-
-    <div class="wishlist">❤️</div>
-
-    <img src="images/products/dettol-dishwash-1500ml.jpg"
-         alt="Dettol Dishwash Liquid 1500ml">
-
-    <div class="product-info">
-
-        <h3 class="product-title">
-            Dettol Dishwash Liquid & Kitchen Gel 1500ml
-        </h3>
-
-        <div class="rating">
-            ⭐⭐⭐⭐☆ (4.4)
-        </div>
-
-        <p class="price">
-            ₹158
-            <span class="old-price">₹275</span>
-        </p>
-
-        <p class="discount">
-            Save ₹117
-        </p>
-
-        <div class="product-specs">
-    <p>🧼 Cuts Tough Grease • Helps Remove Germs</p>
-    <p>🍋 Lemon Fragrance</p>
-    <p>📦 1500ml Refill Pack</p>
-</div>
-
-        <button type="button" class="add-cart-btn">
-            🛒 Add to Cart
-        </button>
-
-        <a href="https://link.amazon/B02GRoT4b"
-           target="_blank"
-           rel="nofollow sponsored noopener"
-           class="buy-btn">
-            Buy on Amazon
-        </a>
-
-    </div>
-
-</div>
-        <!-- Godrej Fab Liquid Detergent 5L -->
-
-<div class="product-card"
-     data-product-id="godrej-fab-liquid-detergent-5l"
-     data-name="Godrej Fab Liquid Detergent Refill Pouch 5L"
-     data-category="grocery home-kitchen"
-     data-keywords="godrej fab liquid detergent 5l washing machine hand wash laundry detergent grocery household cleaning"
-     data-price="525"
-     data-image="images/products/godrej-fab-5l.jpg"
-     data-link="https://link.amazon/B0c6fyKmJ">
-
-    <span class="badge">12% OFF</span>
-
-    <div class="wishlist">❤️</div>
-
-    <img src="images/products/godrej-fab-5l.jpg"
-         alt="Godrej Fab Liquid Detergent 5L">
-
-    <div class="product-info">
-
-        <h3 class="product-title">
-            Godrej Fab Liquid Detergent Refill Pouch 5L
-        </h3>
-
-        <div class="rating">
-            ⭐⭐⭐⭐☆ (4.3)
-        </div>
-
-        <p class="price">
-            ₹525
-            <span class="old-price">₹599</span>
-        </p>
-
-        <p class="discount">
-            Save ₹74
-        </p>
-
-        <div class="product-specs">
-            <p>🧺 5L / 5kg Value Pack</p>
-            <p>👕 Machine & Hand Wash</p>
-            <p>🧼 Liquid Laundry Detergent</p>
-        </div>
-
-        <button type="button" class="add-cart-btn">
-            🛒 Add to Cart
-        </button>
-
-        <a href="https://link.amazon/B0c6fyKmJ"
-           target="_blank"
-           rel="nofollow sponsored noopener"
-           class="buy-btn">
-            Buy on Amazon
-        </a>
-
-    </div>
-
-</div>
-     <!-- Avogro Cashew Nuts 1KG -->
-
-
-<!-- Avogro Premium Cashews 1KG - Updated -->
-
-<div class="product-card"
-     data-product-id="amazon-avogro-cashew-1kg"
-     data-name="Avogro Premium Cashews 1kg | Whole Natural Kaju Kernels"
-     data-category="grocery"
-     data-keywords="avogro kaju cashews whole natural nuts dry fruits 1kg"
-     data-price="829"
-     data-image="https://m.media-amazon.com/images/I/81z0xrah-ZL._SL1500_.jpg"
-     data-link="https://www.amazon.in/dp/B0HNLMJ3RM?tag=technotalk07-21">
-
-    <span class="badge">31% OFF</span>
-
-    <div class="wishlist">❤️</div>
-
-    <img src="https://m.media-amazon.com/images/I/81z0xrah-ZL._SL1500_.jpg"
-         alt="Avogro Premium Cashews 1KG"
-         onerror="this.onerror=null;this.src='images/logo.png';">
-
-    <div class="product-info">
-
-        <h3 class="product-title">
-            Avogro Premium Cashews (Whole Natural Kaju) 1KG
-        </h3>
-
-        <div class="rating">
-            ⭐⭐⭐⭐⭐ (5.0)
-        </div>
-
-        <p class="price">
-            ₹829
-            <span class="old-price">₹1,199</span>
-        </p>
-
-        <p class="discount">
-            Save ₹370
-        </p>
-
-        <div class="product-specs">
-            <p>🥜 1KG Whole Cashew Kernels</p>
-            <p>🌿 Natural Premium Cashews</p>
-            <p>🍽️ Suitable for Snacking and Cooking</p>
-        </div>
-
-        <button type="button" class="add-cart-btn">
-            🛒 Add to Cart
-        </button>
-
-        <a href="https://www.amazon.in/dp/B0HNLMJ3RM?tag=technotalk07-21"
-           target="_blank"
-           rel="nofollow sponsored noopener"
-           class="buy-btn">
-            Buy on Amazon
-        </a>
-
-    </div>
-
-</div>
-
-     <!-- Tata Sampann California Almonds 500g -->
-
-<div class="product-card"
-     data-product-id="tata-sampann-almonds-500g"
-     data-name="Tata Sampann Pure California Almonds Whole 500g"
-     data-category="grocery"
-     data-keywords="tata sampann california almonds badam giri 500g dry fruits nuts protein fiber healthy snack grocery"
-     data-price="739"
-     data-image="images/products/tata-sampann-almonds-500g.jpg"
-     data-link="https://link.amazon/B0cl1yZK7">
-
-    <span class="badge">Best Seller</span>
-
-    <div class="wishlist">❤️</div>
-
-    <img src="images/products/tata-sampann-almonds-500g.jpg"
-         alt="Tata Sampann Pure California Almonds 500g"
-         onerror="this.onerror=null;this.src='images/logo.png';">
-
-    <div class="product-info">
-
-        <h3 class="product-title">
-            Tata Sampann Pure California Almonds (Badam) 500g
-        </h3>
-
-        <div class="rating">
-            ⭐⭐⭐⭐☆ (4.3)
-        </div>
-
-        <p class="price">
-            ₹739
-        </p>
-
-        <div class="product-specs">
-            <p>🌰 Whole California Almonds • Badam Giri</p>
-            <p>💪 Rich in Protein, Fibre & Magnesium</p>
-            <p>🏆 #1 Best Seller in Almonds</p>
-        </div>
-
-        <button type="button" class="add-cart-btn">
-            🛒 Add to Cart
-        </button>
-
-        <a href="https://link.amazon/B0cl1yZK7"
-           target="_blank"
-           rel="nofollow sponsored noopener"
-           class="buy-btn">
-            Buy on Amazon
-        </a>
-
-    </div>
-
-</div>
-     <!-- HighFresh Afghani Anjeer 1KG -->
-
-<div class="product-card"
-     data-product-id="highfresh-afghani-anjeer-1kg"
-     data-name="HighFresh Premium Afghani Anjeer 1KG"
-     data-category="grocery"
-     data-keywords="highfresh afghani anjeer figs dried figs dry fruits 1kg no added sugar fiber healthy snack grocery"
-     data-price="336"
-     data-image="images/products/highfresh-anjeer-1kg.jpg"
-     data-link="https://link.amazon/B05jivHDR">
-
-    <span class="badge">66% OFF</span>
-
-    <div class="wishlist">❤️</div>
-
-    <img src="images/products/highfresh-anjeer-1kg.jpg"
-         alt="HighFresh Premium Afghani Anjeer 1KG"
-         onerror="this.onerror=null;this.src='images/logo.png';">
-
-    <div class="product-info">
-
-        <h3 class="product-title">
-            HighFresh Premium Afghani Anjeer (Dried Figs) 1KG
-        </h3>
-
-        <div class="rating">
-            ⭐⭐⭐⭐⭐ (5.0)
-        </div>
-
-        <p class="price">
-            ₹336
-            <span class="old-price">₹999</span>
-        </p>
-
-        <p class="discount">
-            Save ₹663
-        </p>
-
-        <div class="product-specs">
-            <p>🍯 Soft & Juicy • No Added Sugar</p>
-            <p>🌾 Rich in Fiber • Low in Fat</p>
-            <p>🫙 1KG Jar • Healthy Snack</p>
-        </div>
-
-        <button type="button" class="add-cart-btn">
-            🛒 Add to Cart
-        </button>
-
-        <a href="https://link.amazon/B05jivHDR"
-           target="_blank"
-           rel="nofollow sponsored noopener"
-           class="buy-btn">
-            Buy on Amazon
-        </a>
-
-    </div>
-
-</div>
-     <!-- Safari Pentagon Pro Trolley Bag -->
-
-<div class="product-card"
-     data-product-id="safari-pentagon-pro-65cm"
-     data-name="Safari Pentagon Pro 8 Wheels Trolley Bag 65cm"
-     data-category="travel accessories"
-     data-keywords="safari trolley bag luggage suitcase travel bag 65cm medium 8 wheels spinner cyan hard case polypropylene"
-     data-price="1899"
-     data-image="images/products/safari-pentagon-pro.jpg"
-     data-link="https://link.amazon/B01Wmifog">
-
-    <div class="wishlist">❤️</div>
-
-    <img src="images/products/safari-pentagon-pro.jpg"
-         alt="Safari Pentagon Pro Trolley Bag">
-
-    <div class="product-info">
-
-        <h3 class="product-title">
-            Safari Pentagon Pro 8 Wheels Trolley Bag
-        </h3>
-
-        <div class="rating">
-            ⭐⭐⭐⭐⭐
-        </div>
-
-        <p class="price">
-            ₹1,899
-        </p>
-
-        <div class="product-specs">
-    <p>🧳 65 cm Medium • Hard Polypropylene</p>
-    <p>🛞 8 Wheels • 360° Spinner</p>
-    <p>✈️ Travel Luggage • Men & Women</p>
-</div>
-        <button type="button" class="add-cart-btn">
-            🛒 Add to Cart
-        </button>
-
-        <a href="https://link.amazon/B01Wmifog"
-           target="_blank"
-           rel="nofollow sponsored noopener"
-           class="buy-btn">
-            Buy on Amazon
-        </a>
-
-    </div>
-
-</div>
-     <!-- Safari Pentagon Pro Set of 3 Trolley Bags -->
-
-<div class="product-card"
-     data-product-id="safari-pentagon-pro-set-of-3"
-     data-name="Safari Pentagon Pro 8 Wheels Set of 3 Trolley Bags (Cabin + Medium + Large)"
-     data-category="travel accessories"
-     data-keywords="safari pentagon pro set of 3 trolley bag luggage set suitcase travel cabin medium large 8 wheels spinner hard case polypropylene beige combination lock"
-     data-price="4299"
-     data-image="images/products/safari-pentagon-pro-set3.jpg"
-     data-link="https://link.amazon/B0fHJiyOL">
-
-    <span class="badge">87% OFF</span>
-
-    <div class="wishlist">❤️</div>
-
-    <img src="images/products/safari-pentagon-pro-set3.jpg"
-         alt="Safari Pentagon Pro Set of 3 Trolley Bags"
-         onerror="this.onerror=null;this.src='images/logo.png';">
-
-    <div class="product-info">
-
-        <h3 class="product-title">
-            Safari Pentagon Pro Set of 3 Trolley Bags (Cabin + Medium + Large)
-        </h3>
-
-        <div class="rating">
-            ⭐⭐⭐⭐☆ (4.1)
-        </div>
-
-        <p class="price">
-            ₹4,299
-            <span class="old-price">₹33,997</span>
-        </p>
-
-        <p class="discount">
-            Save ₹29,698
-        </p>
-
-        <div class="product-specs">
-            <p>🧳 Cabin 55cm + Medium 66cm + Large 75cm</p>
-            <p>🛞 8 Wheels • 360° Spinner • 3-Digit Lock</p>
-            <p>💪 Hard Polypropylene • 3 Years Warranty</p>
-        </div>
-
-        <button type="button" class="add-cart-btn">
-            🛒 Add to Cart
-        </button>
-
-        <a href="https://link.amazon/B0fHJiyOL"
-           target="_blank"
-           rel="nofollow sponsored noopener"
-           class="buy-btn">
-            Buy on Amazon
-        </a>
-
-    </div>
-
-</div>
-<!-- OnePlus Nord CE6 Lite -->
-
-<div class="product-card"
-     data-product-id="oneplus-nord-ce6-lite"
-     data-name="OnePlus Nord CE6 Lite 5G (8GB + 256GB)"
-     data-category="mobiles electronics"
-     data-keywords="oneplus nord ce6 lite 5g mobile smartphone dimensity 7400 apex 7000mah 144hz 50mp hyper black"
-     data-price="29999"
-     data-image="images/products/oneplus-nord-ce6-lite.jpg"
-     data-link="https://link.amazon/B0fRSSOEx">
-
-    <span class="badge">Hot Deal</span>
-
-    <div class="wishlist">❤️</div>
-
-    <img src="images/products/oneplus-nord-ce6-lite.jpg"
-         alt="OnePlus Nord CE6 Lite 5G">
-
-    <div class="product-info">
-
-        <h3 class="product-title">
-            OnePlus Nord CE6 Lite 5G (8GB + 256GB)
-        </h3>
-
-        <div class="rating">
-            ⭐⭐⭐⭐⭐
-        </div>
-
-        <p class="price">
-            ₹29,999
-        </p>
-
-       <div class="product-specs">
-    <p>⚡ Dimensity 7400 Apex • 8GB + 256GB</p>
-    <p>🔋 7000mAh Battery • 144Hz Display</p>
-    <p>📸 50MP Camera • 4K Video</p>
-</div>
-
-        <button type="button" class="add-cart-btn">
-            🛒 Add to Cart
-        </button>
-
-        <a href="https://link.amazon/B0fRSSOEx"
-           target="_blank"
-           rel="nofollow sponsored noopener"
-           class="buy-btn">
-            Buy on Amazon
-        </a>
-
-    </div>
-
-</div>
-        <!-- ZORO Belt -->
-
-       <div class="product-card"
-     data-product-id="zoro-vegan-leather-belt"
-     data-name="ZORO Men's Vegan Leather Belt"
-     data-category="accessories fashion"
-     data-keywords="zoro belt mens belt vegan leather belt fashion accessory accessories men"
-     data-price="169"
-     data-image="images/products/zoro-belt.jpg"
-     data-link="https://link.amazon/B0g1gs20h">
-            <span class="badge">🔥 52% OFF</span>
-
-            <div class="wishlist">❤️</div>
-
-            <img src="images/products/zoro-belt.jpg"
-                 alt="ZORO Men's Vegan Leather Belt">
-
-            <div class="product-info">
-
-                <h3 class="product-title">
-                    ZORO Men's Vegan Leather Belt
-                </h3>
-
-                <div class="rating">
-                    ⭐⭐⭐⭐☆ (3.6)
-                </div>
-
-                <p class="price">
-                    ₹169
-                    <span class="old-price">₹349</span>
-                </p>
-
-                <p class="discount">
-                    Save ₹180
-                </p>
-
-                <button type="button" class="add-cart-btn">
-                    🛒 Add to Cart
-                </button>
-
-                <a href="https://link.amazon/B0g1gs20h"
-                   target="_blank"
-                   rel="nofollow sponsored noopener"
-                   class="buy-btn">
-                    Buy on Amazon
-                </a>
-
+          </div>
+        </div>`;
+      document.getElementById("detailOverlay").classList.add("open");
+    }
+
+    function closeDetail() { document.getElementById("detailOverlay").classList.remove("open"); }
+
+    function openWishlist() {
+      const body = document.getElementById("wishBody");
+      if (!wish.length) {
+        body.innerHTML = `<div style="text-align:center;padding:48px 16px;color:#64748b"><p style="font-weight:700;color:#0f172a;margin-bottom:6px">No saved deals yet</p><p style="font-size:13px">Tap the heart icon on any product to save it here.</p></div>`;
+      } else {
+        body.innerHTML = wish.map(id => {
+          const p = PRODUCTS.find(x => x.id === id); if (!p) return "";
+          return `<div class="wish-item">
+            <img src="${p.img}" alt="${p.name}" />
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.name}</div>
+              <div style="font-size:13px;font-weight:700;margin:2px 0 6px" class="tabular">${inr(p.price)}</div>
+              <div style="display:flex;gap:8px">
+                <a class="btn-grab" style="height:28px;padding:0 10px;font-size:11.5px;flex:none" href="${p.url}" target="_blank" rel="noopener noreferrer sponsored">Grab Deal</a>
+                <button style="border:none;background:none;color:#e11d48;font-size:11.5px;font-weight:600" onclick="toggleWish('${p.id}');openWishlist()">Remove</button>
+              </div>
             </div>
-
-        </div>
-
-
-        <!-- Wall Mirror -->
-
-       <div class="product-card"
-     data-product-id="amazon-basics-wall-mirror"
-     data-name="Amazon Basics Wood Wall Mirror"
-     data-category="home-kitchen home-decor"
-     data-keywords="amazon basics mirror wall mirror wood mirror home kitchen decor home decor wall decoration"
-     data-price="929"
-     data-image="images/products/amazon-product-2.jpg"
-     data-link="https://link.amazon/B00LqLkcj">
-            <span class="badge badge-bestdeal">Best Deal</span>
-
-            <div class="wishlist">❤️</div>
-
-            <img src="images/products/amazon-product-2.jpg"
-                 alt="Amazon Basics Wood Wall Mirror">
-
-            <div class="product-info">
-
-                <h3 class="product-title">
-                    Amazon Basics Wood Wall Mirror
-                </h3>
-
-                <div class="rating">
-                    ⭐⭐⭐⭐☆ (4.1)
-                </div>
-
-                <p class="price">
-                    ₹929
-                    <span class="old-price">₹1,899</span>
-                </p>
-
-                <p class="discount">
-                    Save ₹970
-                </p>
-
-                <button type="button" class="add-cart-btn">
-                    🛒 Add to Cart
-                </button>
-
-                <a href="https://link.amazon/B00LqLkcj"
-                   target="_blank"
-                   rel="nofollow sponsored noopener"
-                   class="buy-btn">
-                    Buy on Amazon
-                </a>
-
-            </div>
-
-        </div>
-
-        <!-- Wakefit Mattress -->
-
-       <div class="product-card"
-     data-product-id="wakefit-shapesense-mattress-king"
-     data-name="Wakefit ShapeSense Orthopedic Memory Foam Mattress (King, 75x72x8)"
-     data-category="home-kitchen"
-     data-keywords="wakefit mattress memory foam orthopedic king size bed bedroom furniture home kitchen"
-     data-price="12567"
-     data-image="images/products/wakefit-mattress.jpg"
-     data-link="https://link.amazon/B052ams0F">
-            <span class="badge">49% OFF</span>
-
-            <div class="wishlist">❤️</div>
-
-            <img src="images/products/wakefit-mattress.jpg"
-                 alt="Wakefit ShapeSense Orthopedic Memory Foam Mattress King Size">
-
-            <div class="product-info">
-
-                <h3 class="product-title">
-                    Wakefit ShapeSense Orthopedic Memory Foam Mattress (King, 75x72x8)
-                </h3>
-
-                <div class="rating">
-                    ⭐⭐⭐⭐☆ (4.4)
-                </div>
-
-                <p class="price">
-                    ₹12,567
-                    <span class="old-price">₹24,832</span>
-                </p>
-
-                <p class="discount">
-                    Save ₹12,265
-                </p>
-
-                <div class="product-specs">
-                    <p>🛏️ King Size 75x72x8 inch • Medium Firm</p>
-                    <p>🧠 ShapeSense Ortho Memory Foam</p>
-                    <p>🛡️ 10 Year Warranty • Washable Cover</p>
-                </div>
-
-                <button type="button" class="add-cart-btn">
-                    🛒 Add to Cart
-                </button>
-
-                <a href="https://link.amazon/B052ams0F"
-                   target="_blank"
-                   rel="nofollow sponsored noopener"
-                   class="buy-btn">
-                    Buy on Amazon
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="view-all-deals">
-
-        <a href="#best-sellers" class="buy-btn">
-            View Best Sellers →
-        </a>
-
-    </div>
-
-</section>
-
-
-<!-- Best Sellers -->
-
-<section class="products" id="best-sellers">
-
-    <h2>⭐ Best Sellers</h2>
-
-    <div class="product-grid">
-
-       <div class="product-card"
-     data-product-id="boat-airdopes-joy-best-seller"
-     data-name="boAt Airdopes Joy Wireless Earbuds"
-     data-category="accessories electronics"
-     data-keywords="boat airdopes joy earbuds earphones headphones wireless bluetooth audio tws accessories best seller"
-     data-price="1499"
-     data-image="images/products/boat-earbuds.jpg"
-     data-link="https://amzn.to/4yR7PwF">
-
-            <span class="badge badge-bestseller">Best Seller</span>
-
-            <div class="wishlist">❤️</div>
-
-            <img src="images/products/boat-earbuds.jpg"
-                 alt="boAt Airdopes Joy Wireless Earbuds">
-
-            <div class="product-info">
-
-                <h3 class="product-title">
-                    boAt Airdopes Joy Wireless Earbuds
-                </h3>
-
-                <div class="rating">
-                    ⭐⭐⭐⭐☆ (4.0)
-                </div>
-
-                <p class="price">
-                    ₹1,499
-                    <span class="old-price">₹2,999</span>
-                </p>
-
-                <p class="discount">
-                    Save ₹1,500
-                </p>
-
-                <button type="button" class="add-cart-btn">
-                    🛒 Add to Cart
-                </button>
-
-                <a href="https://amzn.to/4yR7PwF"
-                   target="_blank"
-                   rel="nofollow sponsored noopener"
-                   class="buy-btn">
-                    Buy on Amazon
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-<!-- Cart Drawer -->
-
-<div id="cartDrawer" class="cart-drawer">
-
-    <div class="cart-header">
-        <h2>🛒 My Cart</h2>
-        <button id="closeCart">✖</button>
-    </div>
-
-    <div id="cartItems"></div>
-
-    <div class="cart-footer">
-        <h3>Total: ₹<span id="cartTotal">0</span></h3>
-
-        <button id="checkoutBtn" class="buy-btn">
-            Buy on Amazon
-        </button>
-    </div>
-
-</div>
-<!-- ===== ABOUT SECTION ===== -->
-
-<section id="about" class="about-section">
-
-    <h2>About P3S Smart Store</h2>
-
-    <p>
-        P3S Smart Store helps shoppers discover useful products,
-        attractive deals and smart shopping options in one place.
-    </p>
-
-    <p>
-        We feature products across categories such as Mobiles,
-        Electronics, Accessories, Grocery, Home & Kitchen and more.
-    </p>
-
-    <p>
-        Our goal is simple — <strong>Best Deals, Smart Choice.</strong>
-    </p>
-
-</section>
-    <!-- ===== CONTACT SECTION ===== -->
-
-<section id="contact" class="about-section">
-
-    <h2>Contact & Follow Us</h2>
-
-    <p>
-        Get the latest deals, offers and product updates from
-        P3S Smart Store.
-    </p>
-
-    <a href="https://whatsapp.com/channel/0029VbDO46qFSAt75u4R0B3F"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="whatsapp-channel-btn">
-        📱 Join Our WhatsApp Channel
-    </a>
-
-</section>
-    <!-- ===== PRIVACY POLICY ===== -->
-
-<section id="privacy" class="about-section">
-
-    <h2>Privacy Policy</h2>
-
-    <p>
-        P3S Smart Store does not directly collect sensitive personal
-        information from visitors.
-    </p>
-
-    <p>
-        We may use third-party services and affiliate links, including
-        Amazon Associates, which may use cookies or tracking technologies.
-    </p>
-
-    <p>
-        Product prices, availability and offers may change on the
-        respective seller's website.
-    </p>
-
-    <p>
-        By using this website, you agree to this Privacy Policy.
-    </p>
-
-</section>
-<!-- Footer -->
-
-<footer>
-
-    <p>
-        © 2026 P3S Smart Store. All Rights Reserved.
-    </p>
-
-    <p>
-        As an Amazon Associate, I earn from qualifying purchases.
-    </p>
-
-    <p class="affiliate-disclosure">
-        <strong>Affiliate Disclosure:</strong>
-        P3S Smart Store participates in the Amazon Associates Program.
-        We may earn a commission from qualifying purchases made through
-        links on this website, at no extra cost to you.
-    </p>
-
-    <div class="footer-links">
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-        <a href="#privacy">Privacy Policy</a>
-    </div>
-
-</footer>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="js/product-loader.js?v=1"></script>
-<script src="js/script.js?v=66"></script>
+          </div>`;
+        }).join("");
+      }
+      document.getElementById("wishOverlay").classList.add("open");
+    }
+
+    function closeWishlist() { document.getElementById("wishOverlay").classList.remove("open"); }
+
+    saveWish(); renderCats(); render();
+  </script>
+</body>
+</html>
