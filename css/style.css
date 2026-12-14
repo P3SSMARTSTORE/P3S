@@ -1506,3 +1506,65 @@ footer {
     height: 160px !important;
   }
 }
+/* ===== FIX: PERFECT BUTTON ORDER & BOTTOM ALIGNMENT ===== */
+.product-grid {
+  align-items: stretch !important;
+}
+
+.product-card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+}
+
+.product-info {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+}
+
+/* Specs ko neat aur compact rakhein taaki cards barabar dikhein */
+.product-specs {
+  font-size: 12px !important;
+  line-height: 1.38 !important;
+  margin: 6px 0 12px !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Buttons ko har card mein sabse neeche lock karein */
+.product-actions {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  margin-top: auto !important;
+  padding-top: 8px !important;
+  width: 100% !important;
+}
+
+/* Har card par ek hi order: Buy on Amazon (1st) -> WhatsApp (2nd) -> Cart (3rd) */
+.product-actions .buy-btn {
+  order: 1 !important;
+  background: #fb641b !important;
+  color: #ffffff !important;
+}
+
+.product-actions .share-wa-btn {
+  order: 2 !important;
+}
+
+.product-actions .add-cart-btn {
+  order: 3 !important;
+  background: #ff9f00 !important;
+  color: #ffffff !important;
+}
+
+/* Extra button margins hatayein taaki gap barabar rahe */
+.product-actions .buy-btn,
+.product-actions .add-cart-btn,
+.product-actions .share-wa-btn {
+  margin: 0 !important;
+  min-height: 38px !important;
+}
