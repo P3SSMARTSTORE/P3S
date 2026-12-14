@@ -494,6 +494,8 @@
     function closeWishlist() { document.getElementById("wishOverlay").classList.remove("open"); }
 
     saveWish(); renderCats(); render();
+    const sharedId = new URLSearchParams(window.location.search).get("product");
+if (sharedId) openDetail(sharedId);
   </script>
 </body>
 </html>
