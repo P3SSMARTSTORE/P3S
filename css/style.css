@@ -1568,3 +1568,119 @@ footer {
   margin: 0 !important;
   min-height: 38px !important;
 }
+/* ===== CLEAN, PREMIUM BALANCED COLOR PALETTE ===== */
+:root {
+  --primary: #2874f0;
+  --primary-dark: #1d4ed8;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --bg: #f4f6f9;
+  --border: #e5e7eb;
+  --cta: #ea580c;       /* Rich calm burnt-orange for affiliate link */
+  --cta-hover: #c2410c;
+  --save: #15803d;      /* Deep trustworthy forest green */
+  --save-bg: #f0fdf4;
+}
+
+body {
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+}
+
+/* Header: Deep refined Royal Blue (less harsh) */
+header {
+  background: linear-gradient(90deg, #1e4fd6 0%, #2874f0 100%) !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14) !important;
+}
+
+/* Clean Neutral Cards */
+.product-card {
+  background: #ffffff !important;
+  border: 1px solid var(--border) !important;
+}
+
+/* Refined Dark Navy / Subtle Green Discount Badge */
+.product-card > .badge {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.03em;
+}
+
+.badge-new {
+  background: #2874f0 !important;
+}
+
+.badge-bestseller {
+  background: #b45309 !important;
+  color: #ffffff !important;
+}
+
+.badge-bestdeal {
+  background: var(--save) !important;
+}
+
+/* Calm Rating & Savings */
+.rating {
+  background: var(--save-bg) !important;
+  color: var(--save) !important;
+  border: 1px solid #dcfce7 !important;
+  font-weight: 600 !important;
+}
+
+.price {
+  color: #0f172a !important;
+}
+
+.old-price {
+  color: #94a3b8 !important;
+}
+
+.discount {
+  color: var(--save) !important;
+  font-weight: 600 !important;
+}
+
+/* 1. PRIMARY: Only "Buy on Amazon" stands out strongly */
+.product-actions .buy-btn {
+  background: var(--cta) !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-weight: 700 !important;
+}
+
+.product-actions .buy-btn:hover {
+  background: var(--cta-hover) !important;
+}
+
+/* 2. SECONDARY: Clean subtle outline for Share on WhatsApp */
+.product-actions .share-wa-btn {
+  background: #ffffff !important;
+  color: #166534 !important;
+  border: 1px solid #bbf7d0 !important;
+  font-weight: 600 !important;
+}
+
+.product-actions .share-wa-btn:hover {
+  background: #f0fdf4 !important;
+  color: #14532d !important;
+}
+
+/* 3. TERTIARY: Calm light slate for Add to Cart (no harsh yellow!) */
+.product-actions .add-cart-btn {
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+  border: 1px solid #e2e8f0 !important;
+  font-weight: 600 !important;
+}
+
+.product-actions .add-cart-btn:hover {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+/* Footer: Deep Calm Slate */
+footer {
+  background: #0f172a !important;
+  border-top: 2px solid #2874f0 !important;
+}
