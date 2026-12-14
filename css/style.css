@@ -1754,3 +1754,8 @@ html body .product-card .add-cart-btn:hover {
 html body .product-grid {
   align-items: stretch !important;
 }
+/* Optional: Banner left/right side space ko deep blue se match karein */
+html body .hero,
+html body .slider .slide {
+  background: linear-gradient(90deg, #001a5c 0%, #01257a 50%, #001a5c 100%) !important;
+}
