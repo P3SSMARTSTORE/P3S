@@ -410,8 +410,7 @@
 
       grid.innerHTML = list.map(p => `
         <article class="card">
-          <div class="card-img" onclick="openDetail('${p.id}')">
-            <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.opacity='0.2'" />
+<div class="card-img" onclick="window.open('${p.url}', '_blank', 'noopener,noreferrer')">            <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.opacity='0.2'" />
             <button class="wish-btn" onclick="event.stopPropagation();toggleWish('${p.id}')" aria-label="Save deal">${wish.includes(p.id) ? "❤️" : "🤍"}</button>
           </div>
           <div class="card-body">
