@@ -171,8 +171,9 @@
 <body>
   <header>
     <div class="hdr-inner">
-      <button class="brand" onclick="resetStore()">P3S Smart Store</button>
-
+<button class="brand" onclick="resetStore()" aria-label="P3S Smart Store Home">
+  <img src="images/logo.png" alt="P3S Smart Store" onerror="this.outerHTML='P3S Smart Store'" />
+</button>
       <div class="search-wrap" id="searchWrap">
         <div class="search-box">
           <input id="searchInput" type="text" placeholder="Search for mobiles, electronics, grocery and more" oninput="onSearchInput()" onfocus="onSearchInput()" />
