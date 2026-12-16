@@ -296,7 +296,7 @@
 
     function renderFbModal() {
       const p = currentFbProduct; if (!p) return;
-      const ogUrl = STORE_CONFIG.siteUrl + "p/" + encodeURIComponent(p.id) + ".html";
+      const ogUrl = STORE_CONFIG.siteUrl + encodeURIComponent(p.id) + ".html";
       const amazonUrl = tagUrl(p.url);
       const storeUrl = STORE_CONFIG.siteUrl + "?product=" + encodeURIComponent(p.id);
       const shareUrl = fbMode === "og" ? ogUrl : (fbMode === "amazon" ? amazonUrl : storeUrl);
@@ -314,7 +314,7 @@
           '<a href="' + p.img + '" download="' + p.id + '.jpg" style="padding:8px 12px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;font-size:12px;font-weight:600;white-space:nowrap">Save Photo</a>' +
         '</div>' +
         '<div class="fb-tabs">' +
-          '<button class="fb-tab ' + (fbMode==="og"?"active":"") + '" onclick="fbMode=\'og\';renderFbModal()">FB Preview (/p/)</button>' +
+          '<button class="fb-tab ' + (fbMode==="og"?"active":"") + '" onclick="fbMode=\'og\';renderFbModal()">FB Preview (.html)</button>' +
           '<button class="fb-tab ' + (fbMode==="amazon"?"active":"") + '" onclick="fbMode=\'amazon\';renderFbModal()">Direct Amazon</button>' +
           '<button class="fb-tab ' + (fbMode==="store"?"active":"") + '" onclick="fbMode=\'store\';renderFbModal()">Store (?product)</button>' +
         '</div>' +

@@ -1,0 +1,6 @@
+P3S Smart Store — GitHub Pages Update Guide:
+1. Unzip this file on your computer.
+2. Open https://github.com/P3SSMARTSTORE/P3S in Chrome.
+3. Click "Add file" -> "Upload files".
+4. Select "index.html" and all the product ".html" files and drag them directly into the repository root.
+5. Click "Commit changes". Within 1 minute, https://p3ssmartstore.github.io/P3S/ will update with the Share buttons, pooja2396-21 tag, and working Facebook product previews!
