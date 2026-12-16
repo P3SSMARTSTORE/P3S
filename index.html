@@ -1,12 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>P3S Smart Store | Best Amazon Deals, Offers & Smart Shopping</title>
-  <meta name="description" content="Handpicked daily deals across mobiles, electronics, accessories, grocery, home decor, and travel at P3S Smart Store. Direct Amazon India links." />
-  <meta property="og:title" content="P3S Smart Store | Best Deals & Smart Shopping" />
-  <meta property="og:description" content="Compare deals across mobiles, electronics, grocery, travel, and home decor at P3S Smart Store." />
+  <title>P3S Smart Store | Best Amazon Deals &amp; Smart Shopping</title>
+  <meta name="description" content="Compare live prices and grab verified discounts across mobiles, smart TVs, earbuds, grocery, travel luggage, and home decor." />
+  <meta property="og:title" content="P3S Smart Store | Best Deals &amp; Smart Shopping" />
+  <meta property="og:description" content="Compare live prices and grab verified discounts across mobiles, smart TVs, earbuds, grocery, travel luggage, and home decor." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://p3ssmartstore.github.io/P3S/" />
   <meta property="og:image" content="https://p3ssmartstore.github.io/P3S/images/logo.png" />
@@ -15,16 +15,13 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --blue: #2874f0;
-      --blue-dark: #1c5ed6;
-      --yellow: #ffe500;
-      --orange: #fb641b;
-      --orange-dark: #e05310;
-      --green: #388e3c;
-      --wa: #25d366;
-      --navy: #172337;
-      --bg: #f1f3f6;
-      --text: #212121;
+      --blue: #1d4ed8;
+      --blue-dark: #1e40af;
+      --orange: #ea580c;
+      --orange-dark: #c2410c;
+      --green: #15803d;
+      --bg: #f8fafc;
+      --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
     }
@@ -34,301 +31,181 @@
     h1, h2, h3, h4, .brand { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
     a { text-decoration: none; color: inherit; }
     button { font-family: inherit; cursor: pointer; }
-    img { max-width: 100%; display: block; }
     .tabular { font-variant-numeric: tabular-nums; }
-
-    /* Header */
-    header { position: sticky; top: 0; z-index: 40; background: var(--blue); color: #fff; box-shadow: 0 2px 8px rgba(15,23,42,0.16); }
-    .hdr-inner { max-width: 1280px; margin: 0 auto; padding: 0 18px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-.brand { background: #fff; border: none; padding: 4px 10px; border-radius: 4px; display: flex; align-items: center; flex-shrink: 0; box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
-.brand img { height: 34px; width: auto; display: block; }    .brand:hover { color: var(--yellow); }
-
-    .search-wrap { position: relative; flex: 1; max-width: 560px; }
-    .search-box { display: flex; align-items: center; background: #fff; border-radius: 3px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
-    .search-box input { flex: 1; height: 40px; border: none; outline: none; padding: 0 14px; font-size: 14px; color: var(--text); }
-    .search-box button { height: 40px; padding: 0 14px; border: none; background: #fff; color: var(--blue); font-size: 14px; font-weight: 700; }
-    .search-box button:hover { background: #eff6ff; }
-    .suggest-list { position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: #fff; color: var(--text); border: 1px solid var(--border); border-radius: 3px; box-shadow: 0 10px 24px rgba(0,0,0,0.14); z-index: 60; overflow: hidden; display: none; }
-    .suggest-list.open { display: block; }
-    .suggest-item { width: 100%; padding: 10px 14px; border: none; background: #fff; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; }
-    .suggest-item:hover { background: #f8fafc; }
-    .suggest-name { font-size: 13.5px; font-weight: 600; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .suggest-price { font-size: 13px; font-weight: 700; color: var(--blue); flex-shrink: 0; }
-
-    .hdr-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .hdr-btn { background: transparent; border: none; color: #fff; font-size: 13.5px; font-weight: 600; padding: 8px 10px; border-radius: 3px; white-space: nowrap; }
-    .hdr-btn:hover { background: rgba(255,255,255,0.14); }
-    .hdr-wa { background: #fff; color: #0c2e19; font-size: 13px; font-weight: 700; padding: 7px 14px; border-radius: 3px; white-space: nowrap; }
-    .hdr-wa:hover { background: #dcfce7; }
-
-    /* Category Strip */
-    .cat-bar { background: #fff; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
-    .cat-bar::-webkit-scrollbar { display: none; }
-    .cat-inner { max-width: 1280px; margin: 0 auto; padding: 8px 18px; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: max-content; }
-    .cat-btn { border: none; background: transparent; padding: 7px 14px; border-radius: 3px; font-size: 13.5px; font-weight: 600; color: #334155; white-space: nowrap; transition: background 0.15s, color 0.15s; }
-    .cat-btn:hover { background: #f8fafc; color: var(--blue); }
-    .cat-btn.active { background: #eff6ff; color: var(--blue); }
-
-    /* Hero */
-    .container { max-width: 1280px; margin: 0 auto; padding: 16px 18px; }
-    .hero { background: linear-gradient(110deg, #0e2d6e 0%, #1d56be 58%, #2874f0 100%); color: #fff; border-radius: 3px; padding: 36px 40px; box-shadow: 0 2px 8px rgba(15,23,42,0.08); margin-bottom: 18px; position: relative; overflow: hidden; }
-    .hero-kicker { font-size: 12.5px; font-weight: 700; color: var(--yellow); margin-bottom: 8px; letter-spacing: 0.02em; }
-    .hero h1 { font-size: clamp(24px, 3.4vw, 38px); font-weight: 800; line-height: 1.14; max-width: 560px; margin-bottom: 10px; }
-    .hero p { font-size: 14.5px; color: #dbeafe; max-width: 500px; margin-bottom: 20px; }
-    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn-yellow { background: var(--yellow); color: var(--navy); border: none; font-size: 13.5px; font-weight: 700; padding: 10px 20px; border-radius: 3px; }
-    .btn-yellow:hover { background: #f2d900; }
-    .btn-wa { background: var(--wa); color: #0c2e19; font-size: 13.5px; font-weight: 700; padding: 10px 20px; border-radius: 3px; }
-    .btn-wa:hover { background: #1ebe5d; }
-
-    /* Toolbar */
-    .toolbar { background: #fff; border: 1px solid var(--border); border-radius: 3px; padding: 14px 18px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    .toolbar h2 { font-size: 19px; font-weight: 700; color: #0f172a; }
-    .toolbar-sub { font-size: 12px; color: var(--muted); }
-    .toolbar-right { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .toggle-btn { height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 3px; background: #fff; font-size: 12.5px; font-weight: 600; color: #334155; }
+    header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    .hdr-inner { max-width: 1280px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; background: none; border: none; font-size: 18px; font-weight: 800; color: var(--text); white-space: nowrap; }
+    .brand img { height: 32px; width: auto; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 500; color: #475569; }
+    .nav-links button { background: none; border: none; font-size: 14px; font-weight: 500; color: #475569; padding: 4px 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+    .nav-links button.active, .nav-links button:hover { color: var(--text); border-color: var(--blue); }
+    .hdr-btn { padding: 8px 16px; border: none; border-radius: 8px; background: var(--text); color: #fff; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+    .hero { background: #fff; border-bottom: 1px solid var(--border); }
+    .hero-inner { max-width: 1280px; margin: 0 auto; padding: 36px 20px; }
+    .hero-kicker { font-size: 12px; font-weight: 700; color: var(--blue); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; line-height: 1.15; max-width: 680px; margin-bottom: 12px; }
+    .hero p { font-size: 15px; color: #475569; max-width: 600px; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-primary { padding: 10px 20px; border: none; border-radius: 8px; background: var(--orange); color: #fff; font-size: 14px; font-weight: 600; }
+    .btn-primary:hover { background: var(--orange-dark); }
+    .btn-wa-link { display: inline-flex; align-items: center; padding: 10px 18px; border-radius: 8px; background: #f1f5f9; color: var(--text); font-size: 14px; font-weight: 600; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 32px 20px; }
+    .toolbar { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+    .toolbar-top { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+    .search-box { flex: 1; min-width: 240px; max-width: 480px; display: flex; background: #fff; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .search-box input { flex: 1; height: 42px; border: none; outline: none; padding: 0 14px; font-size: 14px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; }
+    .toggle-btn { height: 40px; padding: 0 14px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font-size: 12.5px; font-weight: 600; color: #334155; }
     .toggle-btn.active { border-color: var(--blue); background: #eff6ff; color: var(--blue); }
-    .sort-select { height: 36px; padding: 0 10px; border: 1px solid var(--border); border-radius: 3px; background: #fff; font-size: 12.5px; font-weight: 600; color: #1e293b; }
-
-    /* Product Grid */
-    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: stretch; }
-    .card { background: #fff; border: 1px solid var(--border); border-radius: 3px; overflow: hidden; display: flex; flex-direction: column; height: 100%; transition: box-shadow 0.2s, transform 0.2s; }
-    .card:hover { box-shadow: 0 8px 20px rgba(15,23,42,0.1); transform: translateY(-2px); }
-    .card-img { position: relative; aspect-ratio: 4/3; background: #f8fafc; padding: 12px; border-bottom: 1px solid #f1f5f9; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .card-img img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.25s; }
-    .card:hover .card-img img { transform: scale(1.03); }
-    .wish-btn { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.95); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 14px; }
-    .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
-    .card-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
-    .verified { color: var(--blue); font-weight: 600; white-space: nowrap; }
-    .card-title { font-size: 14.5px; font-weight: 600; color: #0f172a; line-height: 1.38; min-height: 2.76em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 8px; cursor: pointer; }
-    .card-title:hover { color: var(--blue); }
-    .rating-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-    .star-badge { background: var(--green); color: #fff; font-weight: 700; font-size: 11px; padding: 2px 6px; border-radius: 2px; }
-    .price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 6px; }
-    .price { font-size: 18px; font-weight: 700; color: #0f172a; }
-    .mrp { font-size: 12px; color: #94a3b8; text-decoration: line-through; }
-    .off { font-size: 12px; font-weight: 700; color: var(--green); }
-    .card-note { font-size: 11.5px; color: var(--muted); margin: 4px 0 10px; }
+    .sort-select { height: 40px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font-size: 12.5px; font-weight: 600; color: #0f172a; }
+    .cat-tabs { display: flex; gap: 6px; padding: 4px; background: #f1f5f9; border-radius: 8px; overflow-x: auto; }
+    .cat-btn { padding: 8px 14px; border: none; border-radius: 6px; background: transparent; font-size: 12.5px; font-weight: 600; color: #475569; white-space: nowrap; }
+    .cat-btn.active { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; gap: 10px; }
+    .section-head h2 { font-size: 22px; font-weight: 700; }
+    .section-head span { font-size: 12.5px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,0.08); }
+    .card-img { position: relative; aspect-ratio: 4/3; background: #f8fafc; border-bottom: 1px solid #f1f5f9; padding: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .card-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .wish-btn { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: #fff; font-size: 14px; }
+    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .card-meta { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .verified { color: var(--blue); font-weight: 600; }
+    .card-title { font-size: 15.5px; font-weight: 600; line-height: 1.38; min-height: 2.76em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; margin-bottom: 8px; }
+    .rating-row { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+    .star { color: var(--green); font-weight: 700; }
+    .price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .price { font-size: 20px; font-weight: 700; }
+    .mrp { font-size: 12.5px; color: #94a3b8; text-decoration: line-through; }
+    .off { font-size: 12.5px; font-weight: 600; color: var(--green); }
+    .card-note { font-size: 11.5px; color: #94a3b8; margin: 4px 0 14px; }
     .card-btns { display: flex; gap: 8px; }
-    .btn-grab { flex: 1; height: 36px; display: inline-flex; align-items: center; justify-content: center; background: var(--orange); color: #fff; border: none; border-radius: 3px; font-size: 12.5px; font-weight: 700; }
+    .btn-grab { flex: 1; height: 38px; display: inline-flex; align-items: center; justify-content: center; background: var(--orange); color: #fff; border-radius: 8px; font-size: 12.5px; font-weight: 600; }
     .btn-grab:hover { background: var(--orange-dark); }
-    .btn-details { height: 36px; padding: 0 12px; background: #fff; border: 1px solid var(--border); color: #334155; border-radius: 3px; font-size: 12px; font-weight: 600; }
-    .btn-details:hover { border-color: var(--blue); color: var(--blue); }
-
-    /* Empty State */
-    .empty { background: #fff; border: 1px solid var(--border); border-radius: 3px; padding: 48px 20px; text-align: center; }
-
-    /* Modal & Drawer */
+    .btn-fb { height: 38px; padding: 0 12px; background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; border-radius: 8px; font-size: 12.5px; font-weight: 600; }
+    .btn-details { height: 38px; padding: 0 12px; background: #fff; color: #334155; border: 1px solid var(--border); border-radius: 8px; font-size: 12.5px; font-weight: 600; }
     .overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; }
     .overlay.open { display: flex; }
     .overlay.drawer-mode { justify-content: flex-end; align-items: stretch; padding: 0; }
-    .modal { background: #fff; width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto; border-radius: 4px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); position: relative; padding: 24px; }
-    .modal-close { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: #fff; font-size: 16px; }
-    .modal-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; }
-    .modal-img { aspect-ratio: 4/3; background: #f8fafc; border: 1px solid #f1f5f9; border-radius: 3px; padding: 14px; display: flex; align-items: center; justify-content: center; }
-    .modal-img img { width: 100%; height: 100%; object-fit: contain; }
-    .drawer { width: 100%; max-width: 400px; background: #fff; height: 100%; display: flex; flex-direction: column; box-shadow: -6px 0 24px rgba(0,0,0,0.2); }
-    .drawer-hdr { padding: 16px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 16px; }
-    .drawer-body { flex: 1; overflow-y: auto; padding: 12px 18px; }
-    .wish-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f1f5f9; align-items: center; }
-    .wish-item img { width: 58px; height: 58px; object-fit: contain; background: #f8fafc; border-radius: 3px; padding: 4px; }
-
-    /* Toast */
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 3px; font-size: 13px; font-weight: 600; z-index: 200; display: none; box-shadow: 0 8px 20px rgba(0,0,0,0.22); }
-    .toast.show { display: block; }
-
-    /* Footer */
-    footer { background: var(--navy); color: #cbd5e1; margin-top: 32px; border-top: 3px solid var(--blue); }
-    .ftr-inner { max-width: 1280px; margin: 0 auto; padding: 36px 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; font-size: 13.5px; }
-    footer h4 { font-size: 12px; color: #94a3b8; margin-bottom: 10px; }
-    footer ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
-    footer ul button { border: none; background: none; color: #cbd5e1; font-size: 13.5px; text-align: left; }
-    footer ul button:hover { color: #fff; }
-    .ftr-bottom { border-top: 1px solid rgba(255,255,255,0.1); }
-    .ftr-bottom-inner { max-width: 1280px; margin: 0 auto; padding: 14px 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #94a3b8; }
-
-    /* Responsive */
-    @media (max-width: 1024px) {
-      .grid { grid-template-columns: repeat(3, 1fr); }
-      .ftr-inner { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 720px) {
-      .hdr-inner { height: auto; flex-wrap: wrap; padding: 10px 14px; gap: 10px; }
-      .search-wrap { order: 3; max-width: 100%; flex-basis: 100%; }
-      .hdr-wa { display: none; }
-      .hero { padding: 26px 20px; }
-      .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .card-body { padding: 10px; }
-      .card-title { font-size: 13px; }
-      .price { font-size: 15px; }
-      .card-btns { flex-direction: column; }
-      .modal-grid { grid-template-columns: 1fr; }
-      .ftr-inner { grid-template-columns: 1fr; }
-    }
+    .modal { background: #fff; width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto; border-radius: 14px; padding: 24px; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.25); }
+    .modal-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: #fff; font-size: 16px; }
+    .drawer { width: 100%; max-width: 400px; background: #fff; height: 100%; display: flex; flex-direction: column; }
+    .drawer-hdr { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 14px 20px; }
+    .fb-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 4px; background: #f1f5f9; border-radius: 8px; margin: 12px 0; }
+    .fb-tab { border: none; background: transparent; padding: 8px 6px; border-radius: 6px; font-size: 12px; font-weight: 600; color: #475569; }
+    .fb-tab.active { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    .fb-textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 12.5px; line-height: 1.5; resize: none; }
+    footer { background: #0f172a; color: #cbd5e1; margin-top: 48px; padding: 36px 20px; }
+    .ftr-inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 13px; }
+    @media (max-width: 1024px) { .grid { grid-template-columns: repeat(2, 1fr); } .nav-links { display: none; } }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <header>
     <div class="hdr-inner">
-<button class="brand" onclick="resetStore()" aria-label="P3S Smart Store Home">
-  <img src="images/logo.png" alt="P3S Smart Store" onerror="this.outerHTML='P3S Smart Store'" />
-</button>
-      <div class="search-wrap" id="searchWrap">
-        <div class="search-box">
-          <input id="searchInput" type="text" placeholder="Search for mobiles, electronics, grocery and more" oninput="onSearchInput()" onfocus="onSearchInput()" />
-          <button type="button" onclick="hideSuggest()">Search</button>
-        </div>
-        <div class="suggest-list" id="suggestList"></div>
-      </div>
-
-      <div class="hdr-actions">
-        <button class="hdr-btn" onclick="openWishlist()">Saved (<span id="wishCount">0</span>)</button>
-        <a class="hdr-wa" href="https://whatsapp.com/channel/0029VbDO46qFSAt75u4R0B3F" target="_blank" rel="noopener noreferrer">WhatsApp Deals</a>
-      </div>
+      <button class="brand" onclick="resetStore()">
+        <img src="images/logo.png" alt="P3S Smart Store" onerror="this.style.display='none'" />
+        <span>P3S Smart Store</span>
+      </button>
+      <nav class="nav-links">
+        <button class="active" onclick="setCat('all')">All Deals</button>
+        <button onclick="setCat('mobiles')">Mobiles</button>
+        <button onclick="setCat('electronics')">Electronics</button>
+        <button onclick="setCat('home')">Home &amp; Kitchen</button>
+      </nav>
+      <button class="hdr-btn" onclick="openWishlist()">Saved (<span id="wishCount">0</span>)</button>
     </div>
   </header>
 
-  <nav class="cat-bar" aria-label="Categories">
-    <div class="cat-inner" id="catBar"></div>
-  </nav>
-
-  <main class="container">
-    <section class="hero">
+  <section class="hero">
+    <div class="hero-inner">
       <div class="hero-kicker">P3S Smart Store · Verified Daily Deals</div>
-      <h1>Handpicked Offers, Direct Amazon Deals</h1>
-      <p>Compare prices and grab top discounts across mobiles, smart TVs, earbuds, grocery, travel bags, and home essentials.</p>
-      <div class="hero-btns">
-        <button class="btn-yellow" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Browse All Deals →</button>
-        <a class="btn-wa" href="https://whatsapp.com/channel/0029VbDO46qFSAt75u4R0B3F" target="_blank" rel="noopener noreferrer">Join WhatsApp Deals</a>
+      <h1>Handpicked Offers, Direct Amazon India Deals</h1>
+      <p>Compare live prices and grab verified discounts across mobiles, smart TVs, earbuds, grocery, travel luggage, and home decor.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#catalog">Explore Deals</a>
+        <a class="btn-wa-link" href="https://whatsapp.com/channel/0029VbDO46qFSAt75u4R0B3F" target="_blank" rel="noopener noreferrer">Join WhatsApp Channel</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="catalog">
-      <div class="toolbar">
-        <div>
-          <h2 id="sectionTitle">Best Deals on P3S Smart Store</h2>
-          <div class="toolbar-sub tabular" id="resultCount">Showing 25 products</div>
+  <main class="container" id="catalog">
+    <div class="toolbar">
+      <div class="toolbar-top">
+        <div class="search-box">
+          <input id="searchInput" type="text" placeholder="Search mobiles, electronics, grocery and more..." oninput="render()" />
         </div>
-        <div class="toolbar-right">
-          <button class="toggle-btn" id="verifiedToggle" onclick="toggleVerified()">Verified Only</button>
-          <select class="sort-select" id="sortSelect" onchange="render()">
-            <option value="popular">Popularity</option>
+        <div class="controls">
+          <button id="verifiedBtn" class="toggle-btn" onclick="toggleVerified()">Verified Deals Only</button>
+          <select id="sortSelect" class="sort-select" onchange="render()">
+            <option value="popular">Sort: Most Popular</option>
+            <option value="discount">Sort: Highest Discount</option>
             <option value="low">Price: Low to High</option>
             <option value="high">Price: High to Low</option>
-            <option value="rating">Customer Rating</option>
-            <option value="discount">Biggest Discount</option>
+            <option value="rating">Sort: Top Rated</option>
           </select>
         </div>
       </div>
+      <div class="cat-tabs" id="catTabs"></div>
+    </div>
 
-      <div id="productGrid" class="grid"></div>
-    </section>
+    <div class="section-head">
+      <h2 id="sectionTitle">Featured Daily Deals</h2>
+      <span id="resultCount" class="tabular"></span>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
   </main>
-
-  <!-- Product Detail Modal -->
-  <div class="overlay" id="detailOverlay" onclick="closeDetail()">
-    <div class="modal" onclick="event.stopPropagation()">
-      <button class="modal-close" onclick="closeDetail()" aria-label="Close">✕</button>
-      <div id="detailContent"></div>
-    </div>
-  </div>
-
-  <!-- Saved Deals Drawer -->
-  <div class="overlay drawer-mode" id="wishOverlay" onclick="closeWishlist()">
-    <div class="drawer" onclick="event.stopPropagation()">
-      <div class="drawer-hdr">
-        <span>Saved Deals (<span id="wishCountDrawer">0</span>)</span>
-        <button style="border:none;background:none;font-size:18px" onclick="closeWishlist()">✕</button>
-      </div>
-      <div class="drawer-body" id="wishBody"></div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
 
   <footer>
     <div class="ftr-inner">
-      <div>
-        <h4>Categories</h4>
-        <ul>
-          <li><button onclick="setCat('mobiles')">Mobiles</button></li>
-          <li><button onclick="setCat('electronics')">Electronics</button></li>
-          <li><button onclick="setCat('grocery')">Grocery</button></li>
-          <li><button onclick="setCat('home')">Home &amp; Kitchen</button></li>
-          <li><button onclick="setCat('travel')">Travel</button></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Quick Access</h4>
-        <ul>
-          <li><button onclick="resetStore()">All Deals</button></li>
-          <li><button onclick="openWishlist()">Saved Deals</button></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Follow Daily Deals</h4>
-        <p style="margin-bottom:12px;color:#94a3b8">Join our official WhatsApp channel for instant price drops and offers.</p>
-        <a class="btn-wa" href="https://whatsapp.com/channel/0029VbDO46qFSAt75u4R0B3F" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:8px 14px;font-size:12.5px">Join WhatsApp Channel</a>
-      </div>
-      <div>
-        <h4>P3S Smart Store</h4>
-        <p style="color:#94a3b8">Curated deals across mobiles, electronics, accessories, grocery, home decor, and travel.</p>
-      </div>
-    </div>
-    <div class="ftr-bottom">
-      <div class="ftr-bottom-inner">
-        <span>© 2026 P3S Smart Store. All rights reserved.</span>
-        <span>Affiliate disclosure: Product links redirect to Amazon India.</span>
-      </div>
+      <div><strong>P3S Smart Store</strong> · Store ID: pooja2396-21</div>
+      <div>Affiliate disclosure: Product links redirect to Amazon India.</div>
     </div>
   </footer>
 
+  <div class="overlay" id="detailOverlay" onclick="if(event.target===this)closeModal('detailOverlay')">
+    <div class="modal"><button class="modal-close" onclick="closeModal('detailOverlay')">✕</button><div id="detailBody"></div></div>
+  </div>
+
+  <div class="overlay" id="fbOverlay" onclick="if(event.target===this)closeModal('fbOverlay')">
+    <div class="modal"><button class="modal-close" onclick="closeModal('fbOverlay')">✕</button><div id="fbBody"></div></div>
+  </div>
+
+  <div class="overlay drawer-mode" id="wishOverlay" onclick="if(event.target===this)closeModal('wishOverlay')">
+    <aside class="drawer">
+      <div class="drawer-hdr"><span>Saved Deals (<span id="wishCountDrawer">0</span>)</span><button onclick="closeModal('wishOverlay')" style="border:none;background:none;font-size:18px">✕</button></div>
+      <div class="drawer-body" id="wishBody"></div>
+    </aside>
+  </div>
+
   <script>
-    const CATS = ["all","mobiles","electronics","accessories","grocery","home","travel","fashion"];
+    const STORE_CONFIG = {"storeName":"P3S Smart Store","siteUrl":"https://p3ssmartstore.github.io/P3S/","affiliateTag":"pooja2396-21"};
     const CAT_LABELS = { all:"All Deals", mobiles:"Mobiles", electronics:"Electronics", accessories:"Accessories", grocery:"Grocery", home:"Home & Kitchen", travel:"Travel", fashion:"Fashion" };
-
-    const PRODUCTS = [
-      { id:"realme-p4-pro", name:"Realme P4 Pro 5G (8GB + 256GB)", brand:"Realme", cat:"mobiles", price:24999, mrp:31999, rating:4.7, reviews:4820, verified:true, img:"images/products/realme-p4pro.jpg", url:"https://link.amazon/B0cEOKWhq", desc:"Featured 5G smartphone deal with 8GB RAM and 256GB storage." },
-      { id:"iqoo-z11x", name:"iQOO Z11x 5G (8GB + 128GB)", brand:"iQOO", cat:"mobiles", price:18999, mrp:22999, rating:4.6, reviews:3910, verified:true, img:"images/products/iqoo-z11x.jpg", url:"https://amzn.to/4wzdoy6", desc:"Value-packed 5G performance smartphone curated by P3S Smart Store." },
-      { id:"oneplus-nord-ce6", name:"OnePlus Nord CE6 Lite 5G (8GB + 256GB)", brand:"OnePlus", cat:"mobiles", price:29999, mrp:32999, rating:4.6, reviews:5120, verified:true, img:"images/products/oneplus-nord-ce6-lite.jpg", url:"https://link.amazon/B0fRSSOEx", desc:"Sleek OnePlus 5G smartphone with 256GB storage." },
-      { id:"boat-airdopes", name:"boAt Airdopes Joy Wireless Earbuds", brand:"boAt", cat:"accessories", price:1499, mrp:2999, rating:4.0, reviews:12450, verified:true, img:"images/products/boat-earbuds.jpg", url:"https://amzn.to/4yR7PwF", desc:"Compact true wireless earbuds with clear audio and deep bass." },
-      { id:"samsung-43-tv", name:'Samsung 108 cm (43") Full HD Smart LED TV', brand:"Samsung", cat:"electronics", price:22990, mrp:27500, rating:4.1, reviews:6430, verified:true, img:"images/products/samsung-43-fhd-smart-tv.jpg", url:"https://link.amazon/B04qtONIG", desc:"43-inch Full HD Smart LED TV with streaming apps and slim bezel." },
-      { id:"lg-9kg-wm", name:"LG 9 Kg 5 Star AI Direct Drive Front Load Washing Machine", brand:"LG", cat:"electronics", price:40989, mrp:53990, rating:4.3, reviews:2890, verified:true, img:"images/products/lg-9kg-front-load-washing-machine.jpg", url:"https://link.amazon/B0dVTPD01", desc:"9 Kg 5 Star front-load washing machine with AI Direct Drive." },
-      { id:"safari-single", name:"Safari Pentagon Pro 8 Wheels Trolley Bag", brand:"Safari", cat:"travel", price:1899, mrp:4999, rating:4.5, reviews:3150, verified:true, img:"images/products/safari-pentagon-pro.jpg", url:"https://link.amazon/B01Wmifog", desc:"Durable hard-shell trolley bag with 360-degree 8-wheel mobility." },
-      { id:"safari-set3", name:"Safari Pentagon Pro Set of 3 Trolley Bags (Cabin + Medium + Large)", brand:"Safari", cat:"travel", price:4299, mrp:33997, rating:4.1, reviews:4210, verified:true, img:"images/products/safari-pentagon-pro-set3.jpg", url:"https://link.amazon/B0fHJiyOL", desc:"Complete family luggage set: Cabin, Medium, and Large." },
-      { id:"avogro-kaju", name:"Avogro Premium Cashews (Whole Natural Kaju) 1KG", brand:"Avogro", cat:"grocery", price:829, mrp:1199, rating:5.0, reviews:1640, verified:true, img:"https://m.media-amazon.com/images/I/81z0xrah-ZL._SL1500_.jpg", url:"https://www.amazon.in/dp/B0HNLMJ3RM?tag=technotalk07-21", desc:"Whole natural crunchy cashews packed fresh." },
-      { id:"tata-almonds", name:"Tata Sampann Pure California Almonds (Badam) 500g", brand:"Tata Sampann", cat:"grocery", price:739, mrp:899, rating:4.3, reviews:3820, verified:true, img:"images/products/tata-sampann-almonds-500g.jpg", url:"https://link.amazon/B0cl1yZK7", desc:"Pure 100% California almonds rich in natural nutrients." },
-      { id:"highfresh-anjeer", name:"HighFresh Premium Afghani Anjeer (Dried Figs) 1KG", brand:"HighFresh", cat:"grocery", price:336, mrp:999, rating:5.0, reviews:1920, verified:true, img:"images/products/highfresh-anjeer-1kg.jpg", url:"https://link.amazon/B05jivHDR", desc:"Naturally sweet dried Afghani figs 1 KG value pack." },
-      { id:"dettol-dishwash", name:"Dettol Dishwash Liquid & Kitchen Gel 1500ml", brand:"Dettol", cat:"grocery", price:158, mrp:275, rating:4.4, reviews:5490, verified:true, img:"images/products/dettol-dishwash-1500ml.jpg", url:"https://link.amazon/B02GRoT4b", desc:"Grease-cutting dishwash liquid gel 1500ml economy pack." },
-      { id:"godrej-fab-5l", name:"Godrej Fab Liquid Detergent Refill Pouch 5L", brand:"Godrej", cat:"grocery", price:525, mrp:599, rating:4.3, reviews:4120, verified:true, img:"images/products/godrej-fab-5l.jpg", url:"https://link.amazon/B0c6fyKmJ", desc:"5L liquid detergent refill pouch for front and top-load machines." },
-      { id:"wakefit-mattress", name:"Wakefit ShapeSense Orthopedic Memory Foam Mattress (King, 75x72x8)", brand:"Wakefit", cat:"home", price:12567, mrp:24832, rating:4.4, reviews:8910, verified:true, img:"images/products/wakefit-mattress.jpg", url:"https://link.amazon/B052ams0F", desc:"Orthopedic memory foam king-size mattress for restful sleep." },
-      { id:"dh-wall-clock", name:"Daniel Hechter Paris Wall Clock", brand:"Daniel Hechter", cat:"home", price:1199, mrp:1999, rating:4.5, reviews:1140, verified:true, img:"images/products/wall-clock.jpg", url:"https://amzn.to/4bs8IBQ", desc:"Classic modern wall clock with silent sweep movement." },
-      { id:"deer-lamp", name:"3D Deer Crystal Ball Night Lamp with Wooden Base", brand:"Home Decor", cat:"home", price:179, mrp:999, rating:4.1, reviews:2340, verified:true, img:"images/products/3d-crystal-ball-deer-night-lamp.jpg", url:"https://link.amazon/B02fHQjC6", desc:"Warm glowing 3D laser-engraved crystal ball night lamp." },
-      { id:"jharokha-diya", name:"CraftVatika Diwali LED Jharokha Diya Set of 5", brand:"CraftVatika", cat:"home", price:449, mrp:499, rating:5.0, reviews:820, verified:false, img:"images/products/jharokha-diya-set.jpg", url:"https://link.amazon/B0c5nBBze", desc:"Handcrafted wooden jharokha wall hanging LED diya set." },
-      { id:"wall-mirror", name:"Amazon Basics Wood Wall Mirror", brand:"Amazon Basics", cat:"home", price:929, mrp:1899, rating:4.1, reviews:1580, verified:true, img:"images/products/amazon-product-2.jpg", url:"https://link.amazon/B00LqLkcj", desc:"Clean framed wooden wall mirror with mounting hardware." },
-      { id:"durga-polystone", name:"Durga Devi Mata Rani Sherawali Mata Idol - 6 Inch (Antique Silver)", brand:"Home Decor", cat:"home", price:699, mrp:1499, rating:4.4, reviews:910, verified:false, img:"images/products/durga-murti.png", url:"https://link.amazon/B0i4wryNx", desc:"Detailed 6-inch antique silver polystone idol." },
-      { id:"kamdhenu-idol", name:'Kamdhenu Cow & Calf Idol – Gold & Silver Plated (2.7")', brand:"Pooja Decor", cat:"home", price:999, mrp:2199, rating:4.5, reviews:740, verified:false, img:"images/products/kamdhenu-cow-calf-idol.jpg", url:"https://link.amazon/B0d3d6dLZ", desc:"Gold and silver plated Kamdhenu cow and calf idol." },
-      { id:"laxmi-ganesh", name:'INDICAST Brass Laxmi Ganesh Idol Set (2")', brand:"INDICAST", cat:"home", price:850, mrp:3999, rating:4.6, reviews:1120, verified:true, img:"images/products/lakshmi-ganesh-brass-idol.jpg", url:"https://link.amazon/B0j77nsRQ", desc:"Handcrafted solid brass Laxmi Ganesh idol pair." },
-      { id:"akhand-diya", name:"Ekhasa Pure Brass Akhand Jyot Diya with Glass Cover (Large)", brand:"Ekhasa", cat:"home", price:835, mrp:3299, rating:4.1, reviews:1490, verified:true, img:"images/products/brass-akhand-diya-glass.jpg", url:"https://link.amazon/B0cwgTmoz", desc:"Traditional pure brass Akhand Jyot diya with glass cover." },
-      { id:"ekhasa-durga", name:"Ekhasa 100% Pure Brass Durga Maa Idol – Sherawali Mata", brand:"Ekhasa", cat:"home", price:949, mrp:1699, rating:4.7, reviews:680, verified:true, img:"images/products/durga-maa-brass-idol-small.jpg", url:"https://link.amazon/B07buS6ui", desc:"Intricately finished 100% pure brass Durga Maa idol." },
-      { id:"durga-lion", name:'Brass Durga Maa on Lion Idol – Sherawali Mata (4")', brand:"Pooja Decor", cat:"home", price:2290, mrp:5899, rating:4.0, reviews:410, verified:false, img:"images/products/durga-maa-idol-on-lion.jpg", url:"https://link.amazon/B0isdrJUW", desc:"Statement 4-inch brass idol of Durga Maa seated on a lion." },
-      { id:"zoro-belt", name:"ZORO Men's Vegan Leather Belt", brand:"ZORO", cat:"fashion", price:169, mrp:349, rating:3.6, reviews:3180, verified:false, img:"images/products/zoro-belt.jpg", url:"https://link.amazon/B0g1gs20h", desc:"Everyday men's formal and casual vegan leather belt." }
-    ];
-
+    const PRODUCTS = [{"id":"realme-p4-pro","name":"Realme P4 Pro 5G (8GB + 256GB)","brand":"Realme","cat":"mobiles","price":24999,"mrp":31999,"rating":4.7,"reviews":4820,"verified":true,"img":"images/products/realme-p4pro.jpg","url":"https://link.amazon/B0cEOKWhq","desc":"Featured 5G smartphone deal with 8GB RAM and 256GB storage."},{"id":"iqoo-z11x","name":"iQOO Z11x 5G (8GB + 128GB)","brand":"iQOO","cat":"mobiles","price":18999,"mrp":22999,"rating":4.6,"reviews":3910,"verified":true,"img":"images/products/iqoo-z11x.jpg","url":"https://amzn.to/4wzdoy6","desc":"Value-packed 5G performance smartphone curated by P3S Smart Store."},{"id":"oneplus-nord-ce6","name":"OnePlus Nord CE6 Lite 5G (8GB + 256GB)","brand":"OnePlus","cat":"mobiles","price":29999,"mrp":32999,"rating":4.6,"reviews":5120,"verified":true,"img":"images/products/oneplus-nord-ce6-lite.jpg","url":"https://link.amazon/B0fRSSOEx","desc":"Sleek OnePlus 5G smartphone with 256GB storage."},{"id":"boat-airdopes","name":"boAt Airdopes Joy Wireless Earbuds","brand":"boAt","cat":"accessories","price":1499,"mrp":2999,"rating":4,"reviews":12450,"verified":true,"img":"images/products/boat-earbuds.jpg","url":"https://amzn.to/4yR7PwF","desc":"Compact true wireless earbuds with clear audio and deep bass."},{"id":"samsung-43-tv","name":"Samsung 108 cm (43\") Full HD Smart LED TV","brand":"Samsung","cat":"electronics","price":22990,"mrp":27500,"rating":4.1,"reviews":6430,"verified":true,"img":"images/products/samsung-43-fhd-smart-tv.jpg","url":"https://link.amazon/B04qtONIG","desc":"43-inch Full HD Smart LED TV with streaming apps and slim bezel."},{"id":"lg-9kg-wm","name":"LG 9 Kg 5 Star AI Direct Drive Front Load Washing Machine","brand":"LG","cat":"electronics","price":40989,"mrp":53990,"rating":4.3,"reviews":2890,"verified":true,"img":"images/products/lg-9kg-front-load-washing-machine.jpg","url":"https://link.amazon/B0dVTPD01","desc":"9 Kg 5 Star front-load washing machine with AI Direct Drive."},{"id":"safari-single","name":"Safari Pentagon Pro 8 Wheels Trolley Bag","brand":"Safari","cat":"travel","price":1899,"mrp":4999,"rating":4.5,"reviews":3150,"verified":true,"img":"images/products/safari-pentagon-pro.jpg","url":"https://link.amazon/B01Wmifog","desc":"Durable hard-shell trolley bag with 360-degree 8-wheel mobility."},{"id":"safari-set3","name":"Safari Pentagon Pro Set of 3 Trolley Bags (Cabin + Medium + Large)","brand":"Safari","cat":"travel","price":4299,"mrp":33997,"rating":4.1,"reviews":4210,"verified":true,"img":"images/products/safari-pentagon-pro-set3.jpg","url":"https://link.amazon/B0fHJiyOL","desc":"Complete family luggage set: Cabin, Medium, and Large."},{"id":"avogro-kaju","name":"Avogro Premium Cashews (Whole Natural Kaju) 1KG","brand":"Avogro","cat":"grocery","price":829,"mrp":1199,"rating":5,"reviews":1640,"verified":true,"img":"images/products/avogro-kaju.jpg","url":"https://www.amazon.in/dp/B0HNLMJ3RM?tag=pooja2396-21","desc":"Whole natural crunchy cashews packed fresh."},{"id":"tata-almonds","name":"Tata Sampann Pure California Almonds (Badam) 500g","brand":"Tata Sampann","cat":"grocery","price":739,"mrp":899,"rating":4.3,"reviews":3820,"verified":true,"img":"images/products/tata-sampann-almonds-500g.jpg","url":"https://link.amazon/B0cl1yZK7","desc":"Pure 100% California almonds rich in natural nutrients."},{"id":"highfresh-anjeer","name":"HighFresh Premium Afghani Anjeer (Dried Figs) 1KG","brand":"HighFresh","cat":"grocery","price":336,"mrp":999,"rating":5,"reviews":1920,"verified":true,"img":"images/products/highfresh-anjeer-1kg.jpg","url":"https://link.amazon/B05jivHDR","desc":"Naturally sweet dried Afghani figs 1 KG value pack."},{"id":"dettol-dishwash","name":"Dettol Dishwash Liquid & Kitchen Gel 1500ml","brand":"Dettol","cat":"grocery","price":158,"mrp":275,"rating":4.4,"reviews":5490,"verified":true,"img":"images/products/dettol-dishwash-1500ml.jpg","url":"https://link.amazon/B02GRoT4b","desc":"Grease-cutting dishwash liquid gel 1500ml economy pack."},{"id":"godrej-fab-5l","name":"Godrej Fab Liquid Detergent Refill Pouch 5L","brand":"Godrej","cat":"grocery","price":525,"mrp":599,"rating":4.3,"reviews":4120,"verified":true,"img":"images/products/godrej-fab-5l.jpg","url":"https://link.amazon/B0c6fyKmJ","desc":"5L liquid detergent refill pouch for front and top-load machines."},{"id":"wakefit-mattress","name":"Wakefit ShapeSense Orthopedic Memory Foam Mattress (King, 75x72x8)","brand":"Wakefit","cat":"home","price":12567,"mrp":24832,"rating":4.4,"reviews":8910,"verified":true,"img":"images/products/wakefit-mattress.jpg","url":"https://link.amazon/B052ams0F","desc":"Orthopedic memory foam king-size mattress for restful sleep."},{"id":"dh-wall-clock","name":"Daniel Hechter Paris Wall Clock","brand":"Daniel Hechter","cat":"home","price":1199,"mrp":1999,"rating":4.5,"reviews":1140,"verified":true,"img":"images/products/wall-clock.jpg","url":"https://amzn.to/4bs8IBQ","desc":"Classic modern wall clock with silent sweep movement."},{"id":"deer-lamp","name":"3D Deer Crystal Ball Night Lamp with Wooden Base","brand":"Home Decor","cat":"home","price":179,"mrp":999,"rating":4.1,"reviews":2340,"verified":true,"img":"images/products/3d-crystal-ball-deer-night-lamp.jpg","url":"https://link.amazon/B02fHQjC6","desc":"Warm glowing 3D laser-engraved crystal ball night lamp."},{"id":"jharokha-diya","name":"CraftVatika Diwali LED Jharokha Diya Set of 5","brand":"CraftVatika","cat":"home","price":449,"mrp":499,"rating":5,"reviews":820,"verified":false,"img":"images/products/jharokha-diya-set.jpg","url":"https://link.amazon/B0c5nBBze","desc":"Handcrafted wooden jharokha wall hanging LED diya set."},{"id":"wall-mirror","name":"Amazon Basics Wood Wall Mirror","brand":"Amazon Basics","cat":"home","price":929,"mrp":1899,"rating":4.1,"reviews":1580,"verified":true,"img":"images/products/amazon-product-2.jpg","url":"https://link.amazon/B00LqLkcj","desc":"Clean framed wooden wall mirror with mounting hardware."},{"id":"durga-polystone","name":"Durga Devi Mata Rani Sherawali Mata Idol - 6 Inch (Antique Silver)","brand":"Home Decor","cat":"home","price":699,"mrp":1499,"rating":4.4,"reviews":910,"verified":false,"img":"images/products/durga-murti.png","url":"https://link.amazon/B0i4wryNx","desc":"Detailed 6-inch antique silver polystone idol."},{"id":"kamdhenu-idol","name":"Kamdhenu Cow & Calf Idol – Gold & Silver Plated (2.7\")","brand":"Pooja Decor","cat":"home","price":999,"mrp":2199,"rating":4.5,"reviews":740,"verified":false,"img":"images/products/kamdhenu-cow-calf-idol.jpg","url":"https://link.amazon/B0d3d6dLZ","desc":"Gold and silver plated Kamdhenu cow and calf idol."},{"id":"laxmi-ganesh","name":"INDICAST Brass Laxmi Ganesh Idol Set (2\")","brand":"INDICAST","cat":"home","price":850,"mrp":3999,"rating":4.6,"reviews":1120,"verified":true,"img":"images/products/lakshmi-ganesh-brass-idol.jpg","url":"https://link.amazon/B0j77nsRQ","desc":"Handcrafted solid brass Laxmi Ganesh idol pair."},{"id":"akhand-diya","name":"Ekhasa Pure Brass Akhand Jyot Diya with Glass Cover (Large)","brand":"Ekhasa","cat":"home","price":835,"mrp":3299,"rating":4.1,"reviews":1490,"verified":true,"img":"images/products/brass-akhand-diya-glass.jpg","url":"https://link.amazon/B0cwgTmoz","desc":"Traditional pure brass Akhand Jyot diya with glass cover."},{"id":"ekhasa-durga","name":"Ekhasa 100% Pure Brass Durga Maa Idol – Sherawali Mata","brand":"Ekhasa","cat":"home","price":949,"mrp":1699,"rating":4.7,"reviews":680,"verified":true,"img":"images/products/durga-maa-brass-idol-small.jpg","url":"https://link.amazon/B07buS6ui","desc":"Intricately finished 100% pure brass Durga Maa idol."},{"id":"durga-lion","name":"Brass Durga Maa on Lion Idol – Sherawali Mata (4\")","brand":"Pooja Decor","cat":"home","price":2290,"mrp":5899,"rating":4,"reviews":410,"verified":false,"img":"images/products/durga-maa-idol-on-lion.jpg","url":"https://link.amazon/B0isdrJUW","desc":"Statement 4-inch brass idol of Durga Maa seated on a lion."},{"id":"zoro-belt","name":"ZORO Men's Vegan Leather Belt","brand":"ZORO","cat":"fashion","price":169,"mrp":349,"rating":3.6,"reviews":3180,"verified":false,"img":"images/products/zoro-belt.jpg","url":"https://link.amazon/B0g1gs20h","desc":"Everyday men's formal and casual vegan leather belt."}];
     let activeCat = "all";
     let verifiedOnly = false;
     let wish = JSON.parse(localStorage.getItem("p3s_wish_v2") || "[]");
+    let fbMode = "og";
+    let fbLang = "hinglish";
+    let currentFbProduct = null;
 
-    const inr = n => "₹" + n.toLocaleString("en-IN");
+    const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
     const disc = p => p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
 
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(window._t);
-      window._t = setTimeout(() => el.classList.remove("show"), 2000);
+    function tagUrl(raw) {
+      try {
+        const u = new URL(raw);
+        if ((u.hostname === "amazon.in" || u.hostname === "www.amazon.in") && STORE_CONFIG.affiliateTag) {
+          u.searchParams.set("tag", STORE_CONFIG.affiliateTag);
+          return u.toString();
+        }
+      } catch (e) {}
+      return raw;
     }
 
     function saveWish() {
@@ -338,164 +215,137 @@
     }
 
     function toggleWish(id) {
-      const exists = wish.includes(id);
-      wish = exists ? wish.filter(x => x !== id) : [...wish, id];
-      saveWish(); render();
-      toast(exists ? "Removed from saved deals" : "Saved deal for later");
-    }
-
-    function setCat(c) {
-      activeCat = c; renderCats(); render();
-      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function toggleVerified() {
-      verifiedOnly = !verifiedOnly;
-      document.getElementById("verifiedToggle").classList.toggle("active", verifiedOnly);
+      wish = wish.includes(id) ? wish.filter(x => x !== id) : [...wish, id];
+      saveWish();
       render();
     }
 
-    function resetStore() {
-      document.getElementById("searchInput").value = "";
-      activeCat = "all"; verifiedOnly = false;
-      document.getElementById("verifiedToggle").classList.remove("active");
-      document.getElementById("sortSelect").value = "popular";
-      renderCats(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    function setCat(c) { activeCat = c; renderCats(); render(); }
+    function toggleVerified() { verifiedOnly = !verifiedOnly; document.getElementById("verifiedBtn").classList.toggle("active", verifiedOnly); render(); }
+    function resetStore() { document.getElementById("searchInput").value = ""; activeCat = "all"; verifiedOnly = false; document.getElementById("verifiedBtn").classList.remove("active"); renderCats(); render(); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
     function renderCats() {
-      document.getElementById("catBar").innerHTML = CATS.map(c =>
-        `<button class="cat-btn ${activeCat===c?'active':''}" onclick="setCat('${c}')">${CAT_LABELS[c]}</button>`
+      document.getElementById("catTabs").innerHTML = Object.keys(CAT_LABELS).map(c =>
+        '<button class="cat-btn ' + (activeCat === c ? 'active' : '') + '" onclick="setCat(\'' + c + '\')">' + CAT_LABELS[c] + '</button>'
       ).join("");
     }
-
-    function onSearchInput() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const box = document.getElementById("suggestList");
-      render();
-      if (!q) { box.classList.remove("open"); return; }
-      const hits = PRODUCTS.filter(p => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)).slice(0, 5);
-      if (!hits.length) { box.classList.remove("open"); return; }
-      box.innerHTML = hits.map(p =>
-        `<button class="suggest-item" onclick="openDetail('${p.id}');hideSuggest()"><span class="suggest-name">${p.name}</span><span class="suggest-price tabular">${inr(p.price)}</span></button>`
-      ).join("");
-      box.classList.add("open");
-    }
-
-    function hideSuggest() { document.getElementById("suggestList").classList.remove("open"); }
-    document.addEventListener("click", e => { if (!document.getElementById("searchWrap").contains(e.target)) hideSuggest(); });
 
     function render() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const sort = document.getElementById("sortSelect").value;
-      let list = PRODUCTS.filter(p =>
-        (activeCat === "all" || p.cat === activeCat) &&
-        (!verifiedOnly || p.verified) &&
-        (!q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.cat.includes(q))
-      );
+      let list = PRODUCTS.filter(p => (activeCat === "all" || p.cat === activeCat) && (!verifiedOnly || p.verified) && (!q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)));
       if (sort === "low") list.sort((a,b) => a.price - b.price);
       else if (sort === "high") list.sort((a,b) => b.price - a.price);
       else if (sort === "rating") list.sort((a,b) => b.rating - a.rating);
       else if (sort === "discount") list.sort((a,b) => disc(b) - disc(a));
       else list.sort((a,b) => b.reviews - a.reviews);
 
-      document.getElementById("sectionTitle").textContent = q ? `Results for "${q}"` : (activeCat === "all" ? "Best Deals on P3S Smart Store" : CAT_LABELS[activeCat]);
-      document.getElementById("resultCount").textContent = `Showing ${list.length} ${list.length===1?"product":"products"}`;
+      document.getElementById("sectionTitle").textContent = q ? 'Results for "' + q + '"' : CAT_LABELS[activeCat];
+      document.getElementById("resultCount").textContent = "Showing " + list.length + " products";
 
-      const grid = document.getElementById("productGrid");
-      if (!list.length) {
-        grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><h3>No matching deals found</h3><p style="margin:6px 0 14px;color:#64748b">Try clearing your search or switching category.</p><button class="btn-yellow" onclick="resetStore()">Reset Filters</button></div>`;
-        return;
-      }
-
-      grid.innerHTML = list.map(p => `
-        <article class="card">
-<div class="card-img" onclick="window.open('${p.url}', '_blank', 'noopener,noreferrer')">            <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.opacity='0.2'" />
-            <button class="wish-btn" onclick="event.stopPropagation();toggleWish('${p.id}')" aria-label="Save deal">${wish.includes(p.id) ? "❤️" : "🤍"}</button>
-          </div>
-          <div class="card-body">
-            <div class="card-meta">
-              <span>${p.brand}</span>
-              ${p.verified ? `<span class="verified">Verified Deal</span>` : ""}
-            </div>
-            <h3 class="card-title" onclick="openDetail('${p.id}')">${p.name}</h3>
-            <div class="rating-row">
-              <span class="star-badge tabular">${p.rating.toFixed(1)} ★</span>
-              <span class="tabular">${p.reviews.toLocaleString("en-IN")} reviews</span>
-            </div>
-            <div class="price-row tabular">
-              <span class="price">${inr(p.price)}</span>
-              ${p.mrp > p.price ? `<span class="mrp">${inr(p.mrp)}</span><span class="off">${disc(p)}% off</span>` : ""}
-            </div>
-            <div class="card-note">Amazon India · Check live price</div>
-            <div class="card-btns">
-              <a class="btn-grab" href="${p.url}" target="_blank" rel="noopener noreferrer sponsored">Grab Deal</a>
-              <button class="btn-details" onclick="openDetail('${p.id}')">Details</button>
-            </div>
-          </div>
-        </article>
-      `).join("");
+      document.getElementById("productGrid").innerHTML = list.map(p => {
+        const d = disc(p);
+        const url = tagUrl(p.url);
+        return '<article class="card">' +
+          '<div class="card-img" onclick="openDetail(\'' + p.id + '\')">' +
+            '<img src="' + p.img + '" alt="' + p.name.replace(/"/g, '&quot;') + '" loading="lazy" />' +
+            '<button class="wish-btn" onclick="event.stopPropagation();toggleWish(\'' + p.id + '\')">' + (wish.includes(p.id) ? '❤️' : '🤍') + '</button>' +
+          '</div>' +
+          '<div class="card-body">' +
+            '<div class="card-meta">' + p.brand + (p.verified ? ' · <span class="verified">Verified Deal</span>' : '') + '</div>' +
+            '<h3 class="card-title" onclick="openDetail(\'' + p.id + '\')">' + p.name + '</h3>' +
+            '<div class="rating-row tabular"><span class="star">' + p.rating.toFixed(1) + ' ★</span> · ' + p.reviews.toLocaleString("en-IN") + ' reviews</div>' +
+            '<div class="price-row tabular"><span class="price">' + inr(p.price) + '</span>' + (d > 0 ? '<span class="mrp">' + inr(p.mrp) + '</span><span class="off">' + d + '% off</span>' : '') + '</div>' +
+            '<div class="card-note">Amazon India · Check live offer price</div>' +
+            '<div class="card-btns">' +
+              '<a class="btn-grab" href="' + url + '" target="_blank" rel="noopener noreferrer sponsored">Grab Deal</a>' +
+              '<button class="btn-fb" onclick="openFbShare(\'' + p.id + '\')">Share</button>' +
+              '<button class="btn-details" onclick="openDetail(\'' + p.id + '\')">Details</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }).join("");
     }
 
     function openDetail(id) {
-      const p = PRODUCTS.find(x => x.id === id);
-      if (!p) return;
-      const waText = encodeURIComponent(`${p.name} at ${inr(p.price)} — Check deal on Amazon: ${p.url}`);
-      document.getElementById("detailContent").innerHTML = `
-        <div class="modal-grid">
-          <div class="modal-img"><img src="${p.img}" alt="${p.name}" /></div>
-          <div style="display:flex;flex-direction:column;gap:10px">
-            <div style="font-size:12px;color:#64748b">${p.brand} · ${CAT_LABELS[p.cat]} ${p.verified ? "· <strong style='color:#2874f0'>Verified Deal</strong>" : ""}</div>
-            <h2 style="font-size:20px;line-height:1.3;padding-right:26px">${p.name}</h2>
-            <div class="rating-row" style="margin:0"><span class="star-badge tabular">${p.rating.toFixed(1)} ★</span><span>${p.reviews.toLocaleString("en-IN")} reviews</span></div>
-            <div class="price-row tabular" style="margin:0;padding:4px 0">
-              <span class="price" style="font-size:26px">${inr(p.price)}</span>
-              ${p.mrp > p.price ? `<span class="mrp" style="font-size:14px">${inr(p.mrp)}</span><span class="off" style="font-size:14px">${disc(p)}% off</span>` : ""}
-            </div>
-            <p style="font-size:14px;color:#475569">${p.desc}</p>
-            <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
-              <a class="btn-grab" style="height:42px;font-size:14px" href="${p.url}" target="_blank" rel="noopener noreferrer sponsored">Buy on Amazon ↗</a>
-              <div style="display:flex;gap:8px">
-                <a class="btn-wa" style="flex:1;text-align:center;padding:9px;font-size:13px" href="https://wa.me/?text=${waText}" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
-                <a style="flex:1;text-align:center;padding:9px;font-size:13px;font-weight:700;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:3px;text-decoration:none" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://p3ssmartstore.github.io/P3S/?product=${p.id}`)}" target="_blank" rel="noopener noreferrer">Share on Facebook</a>
-                <button class="btn-details" style="height:38px" onclick="toggleWish('${p.id}');openDetail('${p.id}')">${wish.includes(p.id) ? "Saved ❤️" : "Save 🤍"}</button>
-              </div>
-            </div>
-          </div>
-        </div>`;
+      const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+      const url = tagUrl(p.url);
+      const d = disc(p);
+      document.getElementById("detailBody").innerHTML =
+        '<div style="display:grid;grid-template-columns:1fr 1.2fr;gap:20px;align-items:start">' +
+          '<div style="background:#f8fafc;border:1px solid #f1f5f9;border-radius:10px;padding:16px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center"><img src="' + p.img + '" style="max-width:100%;max-height:100%;object-fit:contain" /></div>' +
+          '<div style="display:flex;flex-direction:column;gap:10px">' +
+            '<div style="font-size:12px;color:#64748b">' + p.brand + ' · ' + CAT_LABELS[p.cat] + '</div>' +
+            '<h2 style="font-size:20px;line-height:1.3">' + p.name + '</h2>' +
+            '<div class="tabular" style="font-size:24px;font-weight:800">' + inr(p.price) + (d > 0 ? ' <span style="font-size:13px;color:#94a3b8;text-decoration:line-through">' + inr(p.mrp) + '</span> <span style="font-size:13px;color:#15803d">' + d + '% off</span>' : '') + '</div>' +
+            '<p style="font-size:14px;color:#475569">' + p.desc + '</p>' +
+            '<a class="btn-grab" style="height:42px;margin-top:6px" href="' + url + '" target="_blank" rel="noopener noreferrer sponsored">Buy on Amazon India ↗</a>' +
+            '<button class="btn-fb" style="height:40px" onclick="closeModal(\'detailOverlay\');openFbShare(\'' + p.id + '\')">Share on Facebook</button>' +
+          '</div>' +
+        '</div>';
       document.getElementById("detailOverlay").classList.add("open");
     }
 
-    function closeDetail() { document.getElementById("detailOverlay").classList.remove("open"); }
+    function openFbShare(id) {
+      currentFbProduct = PRODUCTS.find(x => x.id === id);
+      if (!currentFbProduct) return;
+      renderFbModal();
+      document.getElementById("fbOverlay").classList.add("open");
+    }
+
+    function renderFbModal() {
+      const p = currentFbProduct; if (!p) return;
+      const ogUrl = STORE_CONFIG.siteUrl + "p/" + encodeURIComponent(p.id) + ".html";
+      const amazonUrl = tagUrl(p.url);
+      const storeUrl = STORE_CONFIG.siteUrl + "?product=" + encodeURIComponent(p.id);
+      const shareUrl = fbMode === "og" ? ogUrl : (fbMode === "amazon" ? amazonUrl : storeUrl);
+      const d = disc(p);
+      const dTxt = d > 0 ? " (" + d + "% OFF, MRP " + inr(p.mrp) + ")" : "";
+      const caption = fbLang === "hinglish"
+        ? p.name + " ab sirf " + inr(p.price) + " mein" + dTxt + "! Offer check karein: " + shareUrl
+        : "Today's Deal: " + p.name + " at " + inr(p.price) + dTxt + ". Check deal here: " + shareUrl;
+      const fbHref = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(shareUrl) + "&quote=" + encodeURIComponent(caption);
+
+      document.getElementById("fbBody").innerHTML =
+        '<h2 style="font-size:18px;margin-bottom:10px">Share Deal on Facebook</h2>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px">' +
+          '<div style="min-width:0"><div style="font-size:14px;font-weight:600">' + p.name + '</div><div class="tabular" style="font-size:12px;color:#64748b">' + inr(p.price) + ' · Store ID: ' + STORE_CONFIG.affiliateTag + '</div></div>' +
+          '<a href="' + p.img + '" download="' + p.id + '.jpg" style="padding:8px 12px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;font-size:12px;font-weight:600;white-space:nowrap">Save Photo</a>' +
+        '</div>' +
+        '<div class="fb-tabs">' +
+          '<button class="fb-tab ' + (fbMode==="og"?"active":"") + '" onclick="fbMode=\'og\';renderFbModal()">FB Preview (/p/)</button>' +
+          '<button class="fb-tab ' + (fbMode==="amazon"?"active":"") + '" onclick="fbMode=\'amazon\';renderFbModal()">Direct Amazon</button>' +
+          '<button class="fb-tab ' + (fbMode==="store"?"active":"") + '" onclick="fbMode=\'store\';renderFbModal()">Store (?product)</button>' +
+        '</div>' +
+        '<input type="text" readonly value="' + shareUrl + '" style="width:100%;height:36px;padding:0 10px;border:1px solid #e2e8f0;border-radius:8px;font-size:12px;margin-bottom:10px;background:#f8fafc" />' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:12px;font-weight:600">Facebook Caption</span><div><button onclick="fbLang=\'hinglish\';renderFbModal()" style="border:none;background:none;font-size:12px;font-weight:' + (fbLang==="hinglish"?"700":"400") + ';margin-right:8px">Hinglish</button><button onclick="fbLang=\'english\';renderFbModal()" style="border:none;background:none;font-size:12px;font-weight:' + (fbLang==="english"?"700":"400") + '">English</button></div></div>' +
+        '<textarea id="fbCaptionBox" class="fb-textarea" rows="3">' + caption + '</textarea>' +
+        '<div style="display:flex;gap:10px;margin-top:12px">' +
+          '<button onclick="navigator.clipboard.writeText(document.getElementById(\'fbCaptionBox\').value)" style="padding:10px 14px;border:1px solid #e2e8f0;border-radius:8px;background:#f1f5f9;font-size:12.5px;font-weight:600">Copy Caption</button>' +
+          '<a href="' + fbHref + '" target="_blank" rel="noopener noreferrer" style="flex:1;display:inline-flex;align-items:center;justify-content:center;background:#1d4ed8;color:#fff;border-radius:8px;font-size:13px;font-weight:600">Post to Facebook Now ↗</a>' +
+        '</div>';
+    }
 
     function openWishlist() {
       const body = document.getElementById("wishBody");
       if (!wish.length) {
-        body.innerHTML = `<div style="text-align:center;padding:48px 16px;color:#64748b"><p style="font-weight:700;color:#0f172a;margin-bottom:6px">No saved deals yet</p><p style="font-size:13px">Tap the heart icon on any product to save it here.</p></div>`;
+        body.innerHTML = '<p style="text-align:center;padding:40px 10px;color:#64748b;font-size:13px">No saved deals yet.</p>';
       } else {
         body.innerHTML = wish.map(id => {
           const p = PRODUCTS.find(x => x.id === id); if (!p) return "";
-          return `<div class="wish-item">
-            <img src="${p.img}" alt="${p.name}" />
-            <div style="flex:1;min-width:0">
-              <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.name}</div>
-              <div style="font-size:13px;font-weight:700;margin:2px 0 6px" class="tabular">${inr(p.price)}</div>
-              <div style="display:flex;gap:8px">
-                <a class="btn-grab" style="height:28px;padding:0 10px;font-size:11.5px;flex:none" href="${p.url}" target="_blank" rel="noopener noreferrer sponsored">Grab Deal</a>
-                <button style="border:none;background:none;color:#e11d48;font-size:11.5px;font-weight:600" onclick="toggleWish('${p.id}');openWishlist()">Remove</button>
-              </div>
-            </div>
-          </div>`;
+          return '<div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f1f5f9;align-items:center">' +
+            '<img src="' + p.img + '" style="width:54px;height:54px;object-fit:contain;background:#f8fafc;border-radius:6px;padding:4px" />' +
+            '<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + p.name + '</div><div class="tabular" style="font-size:13px;font-weight:700;margin:2px 0 6px">' + inr(p.price) + '</div><a class="btn-grab" style="height:28px;padding:0 10px;display:inline-flex;font-size:11.5px" href="' + tagUrl(p.url) + '" target="_blank" rel="noopener noreferrer sponsored">Grab Deal</a></div>' +
+          '</div>';
         }).join("");
       }
       document.getElementById("wishOverlay").classList.add("open");
     }
 
-    function closeWishlist() { document.getElementById("wishOverlay").classList.remove("open"); }
-
     saveWish(); renderCats(); render();
     const sharedId = new URLSearchParams(window.location.search).get("product");
-if (sharedId) openDetail(sharedId);
+    if (sharedId) openDetail(sharedId);
   </script>
 </body>
 </html>
