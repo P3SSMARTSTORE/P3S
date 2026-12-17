@@ -296,7 +296,7 @@
 
     function renderFbModal() {
       const p = currentFbProduct; if (!p) return;
-      const ogUrl = STORE_CONFIG.siteUrl + encodeURIComponent(p.id) + ".html";
+      const ogUrl = STORE_CONFIG.siteUrl + encodeURIComponent(p.id) + ".html?v=2";
       const amazonUrl = tagUrl(p.url);
       const storeUrl = STORE_CONFIG.siteUrl + "?product=" + encodeURIComponent(p.id);
       const shareUrl = fbMode === "og" ? ogUrl : (fbMode === "amazon" ? amazonUrl : storeUrl);
