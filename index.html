@@ -164,7 +164,10 @@
   <footer>
     <div class="ftr-inner">
       <div><strong>P3S Smart Store</strong> · Store ID: pooja2396-21</div>
-      <div>Affiliate disclosure: Product links redirect to Amazon India.</div>
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <button onclick="openAddProductModal()" style="background:#1e293b;color:#fff;border:1px solid #334155;padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:600">+ Add Product</button>
+        <span>Affiliate disclosure: Product links redirect to Amazon India.</span>
+      </div>
     </div>
   </footer>
 
@@ -174,6 +177,10 @@
 
   <div class="overlay" id="fbOverlay" onclick="if(event.target===this)closeModal('fbOverlay')">
     <div class="modal"><button class="modal-close" onclick="closeModal('fbOverlay')">✕</button><div id="fbBody"></div></div>
+  </div>
+
+  <div class="overlay" id="addOverlay" onclick="if(event.target===this)closeModal('addOverlay')">
+    <div class="modal"><button class="modal-close" onclick="closeModal('addOverlay')">✕</button><div id="addBody"></div></div>
   </div>
 
   <div class="overlay drawer-mode" id="wishOverlay" onclick="if(event.target===this)closeModal('wishOverlay')">
@@ -186,7 +193,11 @@
   <script>
     const STORE_CONFIG = {"storeName":"P3S Smart Store","siteUrl":"https://p3ssmartstore.github.io/P3S/","affiliateTag":"pooja2396-21"};
     const CAT_LABELS = { all:"All Deals", mobiles:"Mobiles", electronics:"Electronics", accessories:"Accessories", grocery:"Grocery", home:"Home & Kitchen", travel:"Travel", fashion:"Fashion" };
-    const PRODUCTS = [{"id":"realme-p4-pro","name":"Realme P4 Pro 5G (8GB + 256GB)","brand":"Realme","cat":"mobiles","price":24999,"mrp":31999,"rating":4.7,"reviews":4820,"verified":true,"img":"images/products/realme-p4pro.jpg","url":"https://link.amazon/B0cEOKWhq","desc":"Featured 5G smartphone deal with 8GB RAM and 256GB storage."},{"id":"iqoo-z11x","name":"iQOO Z11x 5G (8GB + 128GB)","brand":"iQOO","cat":"mobiles","price":18999,"mrp":22999,"rating":4.6,"reviews":3910,"verified":true,"img":"images/products/iqoo-z11x.jpg","url":"https://amzn.to/4wzdoy6","desc":"Value-packed 5G performance smartphone curated by P3S Smart Store."},{"id":"oneplus-nord-ce6","name":"OnePlus Nord CE6 Lite 5G (8GB + 256GB)","brand":"OnePlus","cat":"mobiles","price":29999,"mrp":32999,"rating":4.6,"reviews":5120,"verified":true,"img":"images/products/oneplus-nord-ce6-lite.jpg","url":"https://link.amazon/B0fRSSOEx","desc":"Sleek OnePlus 5G smartphone with 256GB storage."},{"id":"boat-airdopes","name":"boAt Airdopes Joy Wireless Earbuds","brand":"boAt","cat":"accessories","price":1499,"mrp":2999,"rating":4,"reviews":12450,"verified":true,"img":"images/products/boat-earbuds.jpg","url":"https://amzn.to/4yR7PwF","desc":"Compact true wireless earbuds with clear audio and deep bass."},{"id":"samsung-43-tv","name":"Samsung 108 cm (43\") Full HD Smart LED TV","brand":"Samsung","cat":"electronics","price":22990,"mrp":27500,"rating":4.1,"reviews":6430,"verified":true,"img":"images/products/samsung-43-fhd-smart-tv.jpg","url":"https://link.amazon/B04qtONIG","desc":"43-inch Full HD Smart LED TV with streaming apps and slim bezel."},{"id":"lg-9kg-wm","name":"LG 9 Kg 5 Star AI Direct Drive Front Load Washing Machine","brand":"LG","cat":"electronics","price":40989,"mrp":53990,"rating":4.3,"reviews":2890,"verified":true,"img":"images/products/lg-9kg-front-load-washing-machine.jpg","url":"https://link.amazon/B0dVTPD01","desc":"9 Kg 5 Star front-load washing machine with AI Direct Drive."},{"id":"safari-single","name":"Safari Pentagon Pro 8 Wheels Trolley Bag","brand":"Safari","cat":"travel","price":1899,"mrp":4999,"rating":4.5,"reviews":3150,"verified":true,"img":"images/products/safari-pentagon-pro.jpg","url":"https://link.amazon/B01Wmifog","desc":"Durable hard-shell trolley bag with 360-degree 8-wheel mobility."},{"id":"safari-set3","name":"Safari Pentagon Pro Set of 3 Trolley Bags (Cabin + Medium + Large)","brand":"Safari","cat":"travel","price":4299,"mrp":33997,"rating":4.1,"reviews":4210,"verified":true,"img":"images/products/safari-pentagon-pro-set3.jpg","url":"https://link.amazon/B0fHJiyOL","desc":"Complete family luggage set: Cabin, Medium, and Large."},{"id":"avogro-kaju","name":"Avogro Premium Cashews (Whole Natural Kaju) 1KG","brand":"Avogro","cat":"grocery","price":829,"mrp":1199,"rating":5,"reviews":1640,"verified":true,"img":"images/products/avogro-kaju.jpg","url":"https://www.amazon.in/dp/B0HNLMJ3RM?tag=pooja2396-21","desc":"Whole natural crunchy cashews packed fresh."},{"id":"tata-almonds","name":"Tata Sampann Pure California Almonds (Badam) 500g","brand":"Tata Sampann","cat":"grocery","price":739,"mrp":899,"rating":4.3,"reviews":3820,"verified":true,"img":"images/products/tata-sampann-almonds-500g.jpg","url":"https://link.amazon/B0cl1yZK7","desc":"Pure 100% California almonds rich in natural nutrients."},{"id":"highfresh-anjeer","name":"HighFresh Premium Afghani Anjeer (Dried Figs) 1KG","brand":"HighFresh","cat":"grocery","price":336,"mrp":999,"rating":5,"reviews":1920,"verified":true,"img":"images/products/highfresh-anjeer-1kg.jpg","url":"https://link.amazon/B05jivHDR","desc":"Naturally sweet dried Afghani figs 1 KG value pack."},{"id":"dettol-dishwash","name":"Dettol Dishwash Liquid & Kitchen Gel 1500ml","brand":"Dettol","cat":"grocery","price":158,"mrp":275,"rating":4.4,"reviews":5490,"verified":true,"img":"images/products/dettol-dishwash-1500ml.jpg","url":"https://link.amazon/B02GRoT4b","desc":"Grease-cutting dishwash liquid gel 1500ml economy pack."},{"id":"godrej-fab-5l","name":"Godrej Fab Liquid Detergent Refill Pouch 5L","brand":"Godrej","cat":"grocery","price":525,"mrp":599,"rating":4.3,"reviews":4120,"verified":true,"img":"images/products/godrej-fab-5l.jpg","url":"https://link.amazon/B0c6fyKmJ","desc":"5L liquid detergent refill pouch for front and top-load machines."},{"id":"wakefit-mattress","name":"Wakefit ShapeSense Orthopedic Memory Foam Mattress (King, 75x72x8)","brand":"Wakefit","cat":"home","price":12567,"mrp":24832,"rating":4.4,"reviews":8910,"verified":true,"img":"images/products/wakefit-mattress.jpg","url":"https://link.amazon/B052ams0F","desc":"Orthopedic memory foam king-size mattress for restful sleep."},{"id":"dh-wall-clock","name":"Daniel Hechter Paris Wall Clock","brand":"Daniel Hechter","cat":"home","price":1199,"mrp":1999,"rating":4.5,"reviews":1140,"verified":true,"img":"images/products/wall-clock.jpg","url":"https://amzn.to/4bs8IBQ","desc":"Classic modern wall clock with silent sweep movement."},{"id":"deer-lamp","name":"3D Deer Crystal Ball Night Lamp with Wooden Base","brand":"Home Decor","cat":"home","price":179,"mrp":999,"rating":4.1,"reviews":2340,"verified":true,"img":"images/products/3d-crystal-ball-deer-night-lamp.jpg","url":"https://link.amazon/B02fHQjC6","desc":"Warm glowing 3D laser-engraved crystal ball night lamp."},{"id":"jharokha-diya","name":"CraftVatika Diwali LED Jharokha Diya Set of 5","brand":"CraftVatika","cat":"home","price":449,"mrp":499,"rating":5,"reviews":820,"verified":false,"img":"images/products/jharokha-diya-set.jpg","url":"https://link.amazon/B0c5nBBze","desc":"Handcrafted wooden jharokha wall hanging LED diya set."},{"id":"wall-mirror","name":"Amazon Basics Wood Wall Mirror","brand":"Amazon Basics","cat":"home","price":929,"mrp":1899,"rating":4.1,"reviews":1580,"verified":true,"img":"images/products/amazon-product-2.jpg","url":"https://link.amazon/B00LqLkcj","desc":"Clean framed wooden wall mirror with mounting hardware."},{"id":"durga-polystone","name":"Durga Devi Mata Rani Sherawali Mata Idol - 6 Inch (Antique Silver)","brand":"Home Decor","cat":"home","price":699,"mrp":1499,"rating":4.4,"reviews":910,"verified":false,"img":"images/products/durga-murti.png","url":"https://link.amazon/B0i4wryNx","desc":"Detailed 6-inch antique silver polystone idol."},{"id":"kamdhenu-idol","name":"Kamdhenu Cow & Calf Idol – Gold & Silver Plated (2.7\")","brand":"Pooja Decor","cat":"home","price":999,"mrp":2199,"rating":4.5,"reviews":740,"verified":false,"img":"images/products/kamdhenu-cow-calf-idol.jpg","url":"https://link.amazon/B0d3d6dLZ","desc":"Gold and silver plated Kamdhenu cow and calf idol."},{"id":"laxmi-ganesh","name":"INDICAST Brass Laxmi Ganesh Idol Set (2\")","brand":"INDICAST","cat":"home","price":850,"mrp":3999,"rating":4.6,"reviews":1120,"verified":true,"img":"images/products/lakshmi-ganesh-brass-idol.jpg","url":"https://link.amazon/B0j77nsRQ","desc":"Handcrafted solid brass Laxmi Ganesh idol pair."},{"id":"akhand-diya","name":"Ekhasa Pure Brass Akhand Jyot Diya with Glass Cover (Large)","brand":"Ekhasa","cat":"home","price":835,"mrp":3299,"rating":4.1,"reviews":1490,"verified":true,"img":"images/products/brass-akhand-diya-glass.jpg","url":"https://link.amazon/B0cwgTmoz","desc":"Traditional pure brass Akhand Jyot diya with glass cover."},{"id":"ekhasa-durga","name":"Ekhasa 100% Pure Brass Durga Maa Idol – Sherawali Mata","brand":"Ekhasa","cat":"home","price":949,"mrp":1699,"rating":4.7,"reviews":680,"verified":true,"img":"images/products/durga-maa-brass-idol-small.jpg","url":"https://link.amazon/B07buS6ui","desc":"Intricately finished 100% pure brass Durga Maa idol."},{"id":"durga-lion","name":"Brass Durga Maa on Lion Idol – Sherawali Mata (4\")","brand":"Pooja Decor","cat":"home","price":2290,"mrp":5899,"rating":4,"reviews":410,"verified":false,"img":"images/products/durga-maa-idol-on-lion.jpg","url":"https://link.amazon/B0isdrJUW","desc":"Statement 4-inch brass idol of Durga Maa seated on a lion."},{"id":"zoro-belt","name":"ZORO Men's Vegan Leather Belt","brand":"ZORO","cat":"fashion","price":169,"mrp":349,"rating":3.6,"reviews":3180,"verified":false,"img":"images/products/zoro-belt.jpg","url":"https://link.amazon/B0g1gs20h","desc":"Everyday men's formal and casual vegan leather belt."}];
+    const BASE_PRODUCTS = [{"id":"realme-p4-pro","name":"Realme P4 Pro 5G (8GB + 256GB)","brand":"Realme","cat":"mobiles","price":24999,"mrp":31999,"rating":4.7,"reviews":4820,"verified":true,"img":"images/products/realme-p4pro.jpg","url":"https://link.amazon/B0cEOKWhq","desc":"Featured 5G smartphone deal with 8GB RAM and 256GB storage."},{"id":"iqoo-z11x","name":"iQOO Z11x 5G (8GB + 128GB)","brand":"iQOO","cat":"mobiles","price":18999,"mrp":22999,"rating":4.6,"reviews":3910,"verified":true,"img":"images/products/iqoo-z11x.jpg","url":"https://amzn.to/4wzdoy6","desc":"Value-packed 5G performance smartphone curated by P3S Smart Store."},{"id":"oneplus-nord-ce6","name":"OnePlus Nord CE6 Lite 5G (8GB + 256GB)","brand":"OnePlus","cat":"mobiles","price":29999,"mrp":32999,"rating":4.6,"reviews":5120,"verified":true,"img":"images/products/oneplus-nord-ce6-lite.jpg","url":"https://link.amazon/B0fRSSOEx","desc":"Sleek OnePlus 5G smartphone with 256GB storage."},{"id":"boat-airdopes","name":"boAt Airdopes Joy Wireless Earbuds","brand":"boAt","cat":"accessories","price":1499,"mrp":2999,"rating":4,"reviews":12450,"verified":true,"img":"images/products/boat-earbuds.jpg","url":"https://amzn.to/4yR7PwF","desc":"Compact true wireless earbuds with clear audio and deep bass."},{"id":"samsung-43-tv","name":"Samsung 108 cm (43\") Full HD Smart LED TV","brand":"Samsung","cat":"electronics","price":22990,"mrp":27500,"rating":4.1,"reviews":6430,"verified":true,"img":"images/products/samsung-43-fhd-smart-tv.jpg","url":"https://link.amazon/B04qtONIG","desc":"43-inch Full HD Smart LED TV with streaming apps and slim bezel."},{"id":"lg-9kg-wm","name":"LG 9 Kg 5 Star AI Direct Drive Front Load Washing Machine","brand":"LG","cat":"electronics","price":40989,"mrp":53990,"rating":4.3,"reviews":2890,"verified":true,"img":"images/products/lg-9kg-front-load-washing-machine.jpg","url":"https://link.amazon/B0dVTPD01","desc":"9 Kg 5 Star front-load washing machine with AI Direct Drive."},{"id":"safari-single","name":"Safari Pentagon Pro 8 Wheels Trolley Bag","brand":"Safari","cat":"travel","price":1899,"mrp":4999,"rating":4.5,"reviews":3150,"verified":true,"img":"images/products/safari-pentagon-pro.jpg","url":"https://link.amazon/B01Wmifog","desc":"Durable hard-shell trolley bag with 360-degree 8-wheel mobility."},{"id":"safari-set3","name":"Safari Pentagon Pro Set of 3 Trolley Bags (Cabin + Medium + Large)","brand":"Safari","cat":"travel","price":4299,"mrp":33997,"rating":4.1,"reviews":4210,"verified":true,"img":"images/products/safari-pentagon-pro-set3.jpg","url":"https://link.amazon/B0fHJiyOL","desc":"Complete family luggage set: Cabin, Medium, and Large."},{"id":"avogro-kaju","name":"Avogro Premium Cashews (Whole Natural Kaju) 1KG","brand":"Avogro","cat":"grocery","price":829,"mrp":1199,"rating":5,"reviews":1640,"verified":true,"img":"images/products/avogro-kaju.jpg","url":"https://www.amazon.in/dp/B0HNLMJ3RM?tag=pooja2396-21","desc":"Whole natural crunchy cashews packed fresh."},{"id":"tata-almonds","name":"Tata Sampann Pure California Almonds (Badam) 500g","brand":"Tata Sampann","cat":"grocery","price":739,"mrp":899,"rating":4.3,"reviews":3820,"verified":true,"img":"images/products/tata-sampann-almonds-500g.jpg","url":"https://link.amazon/B0cl1yZK7","desc":"Pure 100% California almonds rich in natural nutrients."},{"id":"highfresh-anjeer","name":"HighFresh Premium Afghani Anjeer (Dried Figs) 1KG","brand":"HighFresh","cat":"grocery","price":336,"mrp":999,"rating":5,"reviews":1920,"verified":true,"img":"images/products/highfresh-anjeer-1kg.jpg","url":"https://link.amazon/B05jivHDR","desc":"Naturally sweet dried Afghani figs 1 KG value pack."},{"id":"dettol-dishwash","name":"Dettol Dishwash Liquid & Kitchen Gel 1500ml","brand":"Dettol","cat":"grocery","price":158,"mrp":275,"rating":4.4,"reviews":5490,"verified":true,"img":"images/products/dettol-dishwash-1500ml.jpg","url":"https://link.amazon/B02GRoT4b","desc":"Grease-cutting dishwash liquid gel 1500ml economy pack."},{"id":"godrej-fab-5l","name":"Godrej Fab Liquid Detergent Refill Pouch 5L","brand":"Godrej","cat":"grocery","price":525,"mrp":599,"rating":4.3,"reviews":4120,"verified":true,"img":"images/products/godrej-fab-5l.jpg","url":"https://link.amazon/B0c6fyKmJ","desc":"5L liquid detergent refill pouch for front and top-load machines."},{"id":"wakefit-mattress","name":"Wakefit ShapeSense Orthopedic Memory Foam Mattress (King, 75x72x8)","brand":"Wakefit","cat":"home","price":12567,"mrp":24832,"rating":4.4,"reviews":8910,"verified":true,"img":"images/products/wakefit-mattress.jpg","url":"https://link.amazon/B052ams0F","desc":"Orthopedic memory foam king-size mattress for restful sleep."},{"id":"dh-wall-clock","name":"Daniel Hechter Paris Wall Clock","brand":"Daniel Hechter","cat":"home","price":1199,"mrp":1999,"rating":4.5,"reviews":1140,"verified":true,"img":"images/products/wall-clock.jpg","url":"https://amzn.to/4bs8IBQ","desc":"Classic modern wall clock with silent sweep movement."},{"id":"deer-lamp","name":"3D Deer Crystal Ball Night Lamp with Wooden Base","brand":"Home Decor","cat":"home","price":179,"mrp":999,"rating":4.1,"reviews":2340,"verified":true,"img":"images/products/3d-crystal-ball-deer-night-lamp.jpg","url":"https://link.amazon/B02fHQjC6","desc":"Warm glowing 3D laser-engraved crystal ball night lamp."},{"id":"jharokha-diya","name":"CraftVatika Diwali LED Jharokha Diya Set of 5","brand":"CraftVatika","cat":"home","price":449,"mrp":499,"rating":5,"reviews":820,"verified":false,"img":"images/products/jharokha-diya-set.jpg","url":"https://link.amazon/B0c5nBBze","desc":"Handcrafted wooden jharokha wall hanging LED diya set."},{"id":"wall-mirror","name":"Amazon Basics Wood Wall Mirror","brand":"Amazon Basics","cat":"home","price":929,"mrp":1899,"rating":4.1,"reviews":1580,"verified":true,"img":"images/products/amazon-product-2.jpg","url":"https://link.amazon/B00LqLkcj","desc":"Clean framed wooden wall mirror with mounting hardware."},{"id":"durga-polystone","name":"Durga Devi Mata Rani Sherawali Mata Idol - 6 Inch (Antique Silver)","brand":"Home Decor","cat":"home","price":699,"mrp":1499,"rating":4.4,"reviews":910,"verified":false,"img":"images/products/durga-murti.png","url":"https://link.amazon/B0i4wryNx","desc":"Detailed 6-inch antique silver polystone idol."},{"id":"kamdhenu-idol","name":"Kamdhenu Cow & Calf Idol – Gold & Silver Plated (2.7\")","brand":"Pooja Decor","cat":"home","price":999,"mrp":2199,"rating":4.5,"reviews":740,"verified":false,"img":"images/products/kamdhenu-cow-calf-idol.jpg","url":"https://link.amazon/B0d3d6dLZ","desc":"Gold and silver plated Kamdhenu cow and calf idol."},{"id":"laxmi-ganesh","name":"INDICAST Brass Laxmi Ganesh Idol Set (2\")","brand":"INDICAST","cat":"home","price":850,"mrp":3999,"rating":4.6,"reviews":1120,"verified":true,"img":"images/products/lakshmi-ganesh-brass-idol.jpg","url":"https://link.amazon/B0j77nsRQ","desc":"Handcrafted solid brass Laxmi Ganesh idol pair."},{"id":"akhand-diya","name":"Ekhasa Pure Brass Akhand Jyot Diya with Glass Cover (Large)","brand":"Ekhasa","cat":"home","price":835,"mrp":3299,"rating":4.1,"reviews":1490,"verified":true,"img":"images/products/brass-akhand-diya-glass.jpg","url":"https://link.amazon/B0cwgTmoz","desc":"Traditional pure brass Akhand Jyot diya with glass cover."},{"id":"ekhasa-durga","name":"Ekhasa 100% Pure Brass Durga Maa Idol – Sherawali Mata","brand":"Ekhasa","cat":"home","price":949,"mrp":1699,"rating":4.7,"reviews":680,"verified":true,"img":"images/products/durga-maa-brass-idol-small.jpg","url":"https://link.amazon/B07buS6ui","desc":"Intricately finished 100% pure brass Durga Maa idol."},{"id":"durga-lion","name":"Brass Durga Maa on Lion Idol – Sherawali Mata (4\")","brand":"Pooja Decor","cat":"home","price":2290,"mrp":5899,"rating":4,"reviews":410,"verified":false,"img":"images/products/durga-maa-idol-on-lion.jpg","url":"https://link.amazon/B0isdrJUW","desc":"Statement 4-inch brass idol of Durga Maa seated on a lion."},{"id":"zoro-belt","name":"ZORO Men's Vegan Leather Belt","brand":"ZORO","cat":"fashion","price":169,"mrp":349,"rating":3.6,"reviews":3180,"verified":false,"img":"images/products/zoro-belt.jpg","url":"https://link.amazon/B0g1gs20h","desc":"Everyday men's formal and casual vegan leather belt."}];
+    const CUSTOM_KEY = "p3s_custom_products_v1";
+    let customProducts = [];
+    try { customProducts = JSON.parse(localStorage.getItem(CUSTOM_KEY) || "[]"); } catch (e) { customProducts = []; }
+    let PRODUCTS = [...customProducts, ...BASE_PRODUCTS];
     let activeCat = "all";
     let verifiedOnly = false;
     let wish = JSON.parse(localStorage.getItem("p3s_wish_v2") || "[]");
@@ -281,7 +292,7 @@
             '<div style="font-size:12px;color:#64748b">' + p.brand + ' · ' + CAT_LABELS[p.cat] + '</div>' +
             '<h2 style="font-size:20px;line-height:1.3">' + p.name + '</h2>' +
             '<div class="tabular" style="font-size:24px;font-weight:800">' + inr(p.price) + (d > 0 ? ' <span style="font-size:13px;color:#94a3b8;text-decoration:line-through">' + inr(p.mrp) + '</span> <span style="font-size:13px;color:#15803d">' + d + '% off</span>' : '') + '</div>' +
-            '<p style="font-size:14px;color:#475569">' + p.desc + '</p>' +
+            '<p style="font-size:14px;color:#475569;white-space:pre-line">' + String(p.desc || "").replace(/</g, "&lt;").replace(/>/g, "&gt;") + '</p>' +
             '<a class="btn-grab" style="height:42px;margin-top:6px" href="' + url + '" target="_blank" rel="noopener noreferrer sponsored">Grab Deal ↗</a>' +
             '<button class="btn-fb" style="height:40px" onclick="closeModal(\'detailOverlay\');openFbShare(\'' + p.id + '\')">Share on Facebook</button>' +
           '</div>' +
@@ -345,6 +356,101 @@
         }).join("");
       }
       document.getElementById("wishOverlay").classList.add("open");
+    }
+
+    function handleNpFile(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function() {
+        if (typeof reader.result === "string") document.getElementById("npImg").value = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openAddProductModal() {
+      const catOpts = Object.keys(CAT_LABELS).filter(c => c !== "all").map(c => '<option value="' + c + '">' + CAT_LABELS[c] + '</option>').join("");
+      const inp = 'width:100%;height:38px;padding:0 10px;border:1px solid #e2e8f0;border-radius:8px;font-size:13px;font-family:inherit';
+      const lbl = 'display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px';
+      document.getElementById("addBody").innerHTML =
+        '<h2 style="font-size:18px;margin-bottom:4px">Add New Product &amp; Details</h2>' +
+        '<p style="font-size:12px;color:#64748b;margin-bottom:14px">Naya product add karein—Amazon tag (' + STORE_CONFIG.affiliateTag + ') apne aap judega.</p>' +
+        '<form onsubmit="saveNewProduct(event)" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' +
+          '<div style="grid-column:1/-1"><label style="' + lbl + '">Product Name</label><input id="npName" required placeholder="e.g., Redmi Note 14 5G" style="' + inp + '" /></div>' +
+          '<div><label style="' + lbl + '">Brand</label><input id="npBrand" required placeholder="e.g., Redmi" style="' + inp + '" /></div>' +
+          '<div><label style="' + lbl + '">Category</label><select id="npCat" style="' + inp + '">' + catOpts + '</select></div>' +
+          '<div><label style="' + lbl + '">Offer Price (INR)</label><input id="npPrice" type="number" required min="1" value="999" style="' + inp + '" /></div>' +
+          '<div><label style="' + lbl + '">MRP (INR)</label><input id="npMrp" type="number" required min="1" value="1999" style="' + inp + '" /></div>' +
+          '<div><label style="' + lbl + '">Rating (1-5)</label><input id="npRating" type="number" step="0.1" min="1" max="5" value="4.5" style="' + inp + '" /></div>' +
+          '<div><label style="' + lbl + '">Reviews Count</label><input id="npReviews" type="number" min="0" value="120" style="' + inp + '" /></div>' +
+          '<div style="grid-column:1/-1"><label style="' + lbl + '">Amazon Affiliate Link</label><input id="npUrl" type="url" required placeholder="https://www.amazon.in/dp/... ya https://amzn.to/..." style="' + inp + '" /></div>' +
+          '<div style="grid-column:1/-1"><label style="' + lbl + '">Product Photo URL ya Upload</label><div style="display:flex;gap:8px"><input id="npImg" required placeholder="https://... ya Upload karein" style="' + inp + ';flex:1" /><label style="height:38px;padding:0 12px;display:inline-flex;align-items:center;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">Upload<input type="file" accept="image/*" onchange="handleNpFile(this)" style="display:none" /></label></div></div>' +
+          '<div style="grid-column:1/-1"><label style="' + lbl + '">Product Details / Description</label><textarea id="npDesc" required rows="3" placeholder="Product ke features, highlights aur deal details likhein..." style="width:100%;padding:8px 10px;border:1px solid #e2e8f0;border-radius:8px;font-size:13px;font-family:inherit;resize:vertical"></textarea></div>' +
+          '<div style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-top:4px">' +
+            '<label style="font-size:12.5px;display:inline-flex;align-items:center;gap:6px"><input id="npVerified" type="checkbox" checked /> Verified Deal</label>' +
+            '<button type="submit" style="height:40px;padding:0 18px;background:#1d4ed8;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600">Add Product</button>' +
+          '</div>' +
+        '</form>' +
+        '<div id="addSuccessBox" style="display:none;margin-top:14px;padding:12px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;font-size:12.5px"></div>';
+      document.getElementById("addOverlay").classList.add("open");
+    }
+
+    function saveNewProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById("npName").value.trim();
+      const brand = document.getElementById("npBrand").value.trim();
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "").slice(0, 26) || "deal";
+      const prod = {
+        id: slug + "-" + Date.now().toString(36).slice(-4),
+        name,
+        brand,
+        cat: document.getElementById("npCat").value,
+        price: Number(document.getElementById("npPrice").value) || 0,
+        mrp: Number(document.getElementById("npMrp").value) || 0,
+        rating: Number(document.getElementById("npRating").value) || 4.5,
+        reviews: Number(document.getElementById("npReviews").value) || 100,
+        verified: document.getElementById("npVerified").checked,
+        img: document.getElementById("npImg").value.trim(),
+        url: tagUrl(document.getElementById("npUrl").value.trim()),
+        desc: document.getElementById("npDesc").value.trim()
+      };
+      customProducts = [prod, ...customProducts];
+      try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(customProducts)); } catch (err) {}
+      PRODUCTS = [...customProducts, ...BASE_PRODUCTS];
+      render();
+      const box = document.getElementById("addSuccessBox");
+      box.style.display = "block";
+      box.innerHTML = '<strong>Product add ho gaya!</strong> Is device par yeh turant dikh raha hai. Sabhi visitors ke liye live karne ke liye <button onclick="downloadProductOg(\'' + prod.id + '\')" style="background:#1d4ed8;color:#fff;border:none;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;margin:4px 4px 0 0">Download ' + prod.id + '.html</button> aur <button onclick="downloadUpdatedSiteHtml()" style="background:#0f172a;color:#fff;border:none;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;margin-top:4px">Download Updated index.html</button>';
+    }
+
+    function downloadProductOg(id) {
+      const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+      const d = disc(p);
+      const title = p.name + " — " + inr(p.price) + (d > 0 ? " (" + d + "% OFF)" : "");
+      const imgUrl = p.img.startsWith("http") ? p.img : STORE_CONFIG.siteUrl + p.img.replace(/^\/+/, "");
+      const pageUrl = STORE_CONFIG.siteUrl + encodeURIComponent(p.id) + ".html?v=2";
+      const html = '<!doctype html><html lang="en"><head><meta charset="UTF-8" /><title>' + title + '</title>' +
+        '<meta property="og:type" content="website" /><meta property="og:title" content="' + title.replace(/"/g, '&quot;') + '" />' +
+        '<meta property="og:description" content="' + p.desc.replace(/"/g, '&quot;') + '" /><meta property="og:image" content="' + imgUrl + '" />' +
+        '<meta property="og:url" content="' + pageUrl + '" /><script>window.location.replace(' + JSON.stringify(STORE_CONFIG.siteUrl) + ');<\/script></head><body></body></html>';
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+      a.download = p.id + ".html";
+      a.click();
+    }
+
+    function downloadUpdatedSiteHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll(".overlay.open").forEach(el => el.classList.remove("open"));
+      const safeProductsJson = JSON.stringify(PRODUCTS).replace(/<\//g, "<\\/");
+      const updatedDoc = clone.outerHTML.replace(
+        /const BASE_PRODUCTS = \[.*?\];/,
+        () => "const BASE_PRODUCTS = " + safeProductsJson + ";"
+      );
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(["<!doctype html>\n" + updatedDoc], { type: "text/html" }));
+      a.download = "index.html";
+      a.click();
     }
 
     saveWish(); renderCats(); render();
