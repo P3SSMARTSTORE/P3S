@@ -2,5 +2,6 @@ P3S Smart Store — GitHub Pages Update Guide:
 1. Unzip this file on your computer.
 2. Open https://github.com/P3SSMARTSTORE/P3S in Chrome.
 3. Click "Add file" -> "Upload files".
-4. Select "index.html", all product ".html" files, and the "images" folder (if included) and drag them into the repository root.
+4. Select "index.html", "sitemap.xml", "robots.txt", all product ".html" files, and the "images" folder (if included) and drag them into the repository root.
 5. Click "Commit changes".
+6. In Google Search Console -> Sitemaps, submit "sitemap.xml".
