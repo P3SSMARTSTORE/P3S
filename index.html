@@ -13,6 +13,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SF7F1WX6YD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SF7F1WX6YD');
+  </script>
   <style>
     :root {
       --navy: #131921;
@@ -558,7 +566,11 @@
       const p = PRODUCTS.find(x => x.id === id); if (!p) return;
       const d = disc(p);
       const title = p.name + " — " + inr(p.price) + (d > 0 ? " (" + d + "% OFF)" : "");
-      const imgUrl = p.img.startsWith("http") ? p.img : STORE_CONFIG.siteUrl + p.img.replace(/^\/+/, "");
+      const imgUrl = p.img.startsWith("http")
+        ? p.img
+        : p.img.startsWith("data:image/")
+          ? STORE_CONFIG.siteUrl + "images/products/" + encodeURIComponent(p.id) + ".jpg"
+          : STORE_CONFIG.siteUrl + p.img.replace(/^\/+/, "");
       const pageUrl = STORE_CONFIG.siteUrl + encodeURIComponent(p.id) + ".html?v=2";
       const html = '<!doctype html><html lang="en"><head><meta charset="UTF-8" /><title>' + title + '</title>' +
         '<meta property="og:type" content="website" /><meta property="og:title" content="' + title.replace(/"/g, '&quot;') + '" />' +
