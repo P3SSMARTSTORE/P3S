@@ -168,7 +168,6 @@
         <button type="button" class="hdr-search-btn" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'});render()">Search</button>
       </div>
       <div class="hdr-actions">
-        <button class="hdr-add" onclick="openAddProductModal()">+ Add Product</button>
         <button class="hdr-btn" onclick="openWishlist()">Saved (<span id="wishCount">0</span>)</button>
       </div>
     </div>
@@ -202,7 +201,6 @@
             <option value="high">Price: High to Low</option>
             <option value="rating">Sort: Top Rated</option>
           </select>
-          <button class="toggle-btn" style="border-color:#1d4ed8;background:#1d4ed8;color:#fff" onclick="openAddProductModal()">+ Add Product</button>
         </div>
       </div>
       <div class="filter-row">
@@ -313,8 +311,7 @@
     <div class="ftr-inner">
       <div><strong>P3S Smart Store</strong> · Store ID: pooja2396-21</div>
       <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-        <button onclick="openAddProductModal()" style="background:#1e293b;color:#fff;border:1px solid #334155;padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600">+ Add Product</button>
-        <span>Affiliate disclosure: Product links redirect to partner stores.</span>
+        <span>Affiliate disclosure: Official store links may earn a commission at no extra cost to you.</span>
       </div>
     </div>
   </footer>
@@ -654,9 +651,10 @@
         const best = offers[0];
         const d = disc(p, best.price);
         const url = best.url;
+        const saveAmt = Math.max(0, (p.mrp || 0) - best.price);
         const noteHtml = offers.length > 1
           ? '<div class="card-note" style="color:#1d4ed8;font-weight:600;cursor:pointer" onclick="openDetail(\'' + p.id + '\')">Lowest on ' + best.store + ' · ' + offers.length + ' stores →</div>'
-          : '<div class="card-note">' + best.store + ' · Live offer</div>';
+          : '<div class="card-note" style="color:#15803d;font-weight:600">' + (saveAmt > 0 ? 'Save ' + inr(saveAmt) + ' · Official ' + best.store : 'Official ' + best.store + ' offer') + '</div>';
         return '<article class="card">' +
           '<div class="card-img">' +
             '<a href="' + url + '" target="_blank" rel="noopener noreferrer sponsored" onclick="trackDeal(\'' + p.id + '\',\'card_image\')" style="display:flex;width:100%;height:100%;align-items:center;justify-content:center">' +
@@ -671,7 +669,7 @@
             '<div class="price-row tabular"><span class="price">' + inr(best.price) + '</span>' + (d > 0 ? '<span class="mrp">' + inr(p.mrp) + '</span><span class="off">' + d + '% off</span>' : '') + '</div>' +
             noteHtml +
             '<div class="card-btns">' +
-              '<a class="btn-grab" href="' + url + '" target="_blank" rel="noopener noreferrer sponsored" onclick="trackDeal(\'' + p.id + '\',\'card\')">Grab Deal</a>' +
+              '<a class="btn-grab" style="font-size:11.5px;padding:0 8px" href="' + url + '" target="_blank" rel="noopener noreferrer sponsored" onclick="trackDeal(\'' + p.id + '\',\'card\')">Buy on ' + best.store + '</a>' +
               '<button class="btn-fb" onclick="openFbShare(\'' + p.id + '\')">Share</button>' +
               '<button class="btn-details" onclick="openDetail(\'' + p.id + '\')">' + (offers.length > 1 ? 'Compare' : 'Details') + '</button>' +
             '</div>' +
@@ -705,9 +703,11 @@
             '<div style="font-size:12px;color:#64748b">' + p.brand + ' · ' + CAT_LABELS[p.cat] + '</div>' +
             '<h2 style="font-size:20px;line-height:1.3">' + p.name + '</h2>' +
             '<div class="tabular" style="font-size:24px;font-weight:800">' + inr(best.price) + (d > 0 ? ' <span style="font-size:13px;color:#94a3b8;text-decoration:line-through">' + inr(p.mrp) + '</span> <span style="font-size:13px;color:#15803d">' + d + '% off</span>' : '') + '</div>' +
+            (p.mrp > best.price ? '<div class="tabular" style="font-size:12.5px;font-weight:600;color:#15803d;margin-top:-6px">' + (offers.length > 1 ? 'Lowest on ' + best.store + ' · You save ' + inr(p.mrp - best.price) + ' vs MRP' : 'You save ' + inr(p.mrp - best.price) + ' compared to MRP') + '</div>' : '') +
             '<p style="font-size:14px;color:#475569;white-space:pre-line">' + String(p.desc || "").replace(/</g, "&lt;").replace(/>/g, "&gt;") + '</p>' +
             compareHtml +
-            '<a class="btn-grab" style="height:42px;margin-top:6px" href="' + url + '" target="_blank" rel="noopener noreferrer sponsored" onclick="trackDeal(\'' + p.id + '\',\'detail\')">' + (offers.length > 1 ? 'Grab Best Deal (' + best.store + ') ↗' : 'Grab Deal ↗') + '</a>' +
+            '<a class="btn-grab" style="height:42px;margin-top:6px;font-size:14px" href="' + url + '" target="_blank" rel="noopener noreferrer sponsored" onclick="trackDeal(\'' + p.id + '\',\'detail\')">' + (offers.length > 1 ? 'Check Best Price on ' + best.store + ' ↗' : 'Check Live Price on ' + best.store + ' ↗') + '</a>' +
+            '<div style="font-size:11px;color:#64748b;text-align:center;margin-top:-4px">Official ' + best.store + ' link · Secure checkout, live sizes &amp; easy returns</div>' +
             '<button class="btn-fb" style="height:40px" onclick="closeModal(\'detailOverlay\');openFbShare(\'' + p.id + '\')">Share on Facebook</button>' +
           '</div>' +
         '</div>';
@@ -768,7 +768,7 @@
           const best = getOffers(p)[0];
           return '<div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f1f5f9;align-items:center">' +
             '<img src="' + p.img + '" style="width:54px;height:54px;object-fit:contain;background:#f8fafc;border-radius:6px;padding:4px" />' +
-            '<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + p.name + '</div><div class="tabular" style="font-size:13px;font-weight:700;margin:2px 0 6px">' + inr(best.price) + ' · <span style="font-weight:500;color:#64748b">' + best.store + '</span></div><a class="btn-grab" style="height:28px;padding:0 10px;display:inline-flex;font-size:11.5px" href="' + best.url + '" target="_blank" rel="noopener noreferrer sponsored" onclick="trackDeal(\'' + p.id + '\',\'wishlist\')">Grab Deal</a></div>' +
+            '<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + p.name + '</div><div class="tabular" style="font-size:13px;font-weight:700;margin:2px 0 6px">' + inr(best.price) + ' · <span style="font-weight:500;color:#64748b">' + best.store + '</span></div><a class="btn-grab" style="height:28px;padding:0 10px;display:inline-flex;font-size:11.5px" href="' + best.url + '" target="_blank" rel="noopener noreferrer sponsored" onclick="trackDeal(\'' + p.id + '\',\'wishlist\')">Buy on ' + best.store + ' ↗</a></div>' +
           '</div>';
         }).join("");
       }
