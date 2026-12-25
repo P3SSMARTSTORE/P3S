@@ -73,6 +73,8 @@
     .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .btn-primary { padding: 7px 14px; border: none; border-radius: 6px; background: var(--amber); color: #0f172a; font-size: 12px; font-weight: 700; }
     .btn-primary:hover { background: #f3a847; }
+    .btn-under500 { padding: 7px 13px; border: none; border-radius: 6px; background: #059669; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-under500:hover { background: #10b981; }
     .btn-wa-link { display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 6px; background: rgba(255,255,255,0.12); color: #fff; font-size: 12px; font-weight: 600; }
     .btn-wa-link:hover { background: rgba(255,255,255,0.2); }
     .container { max-width: 1360px; margin: 0 auto; padding: 14px 16px 28px; }
@@ -181,6 +183,7 @@
         <p>Compare live prices and grab verified discounts across mobiles, smart TVs, earbuds, grocery, travel luggage, and home decor.</p>
         <div class="hero-actions">
           <a class="btn-primary" href="#catalog">Explore Deals</a>
+          <button type="button" class="btn-under500" onclick="openUnder500Deals()">Deals Under ₹500 (12)</button>
           <a class="btn-wa-link" href="https://whatsapp.com/channel/0029VbDO46qFSAt75u4R0B3F" target="_blank" rel="noopener noreferrer">Join WhatsApp Channel</a>
         </div>
       </div>
@@ -582,6 +585,26 @@
       document.getElementById("maxPriceInput").value = "";
       renderCats();
       render();
+    }
+    function openUnder500Deals() {
+      document.getElementById("searchInput").value = "";
+      activeCat = "all";
+      verifiedOnly = false;
+      document.getElementById("verifiedBtn").classList.remove("active");
+      selectedBrands = [];
+      const bSearch = document.getElementById("brandSearchInput");
+      if (bSearch) bSearch.value = "";
+      closeBrandMenu();
+      const gf = document.getElementById("genderFilter");
+      if (gf) gf.value = "all";
+      document.getElementById("minPriceInput").value = "";
+      document.getElementById("maxPriceInput").value = "";
+      document.getElementById("pricePreset").value = "under500";
+      renderCats();
+      render();
+      trackEvent("under500_click", { label: "hero_button" });
+      const catEl = document.getElementById("catalog");
+      if (catEl) catEl.scrollIntoView({ behavior: "smooth" });
     }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
