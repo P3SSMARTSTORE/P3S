@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://p3ssmartstore.github.io/P3S/sitemap.xml
+Sitemap: https://p3sstore.in/sitemap.xml
