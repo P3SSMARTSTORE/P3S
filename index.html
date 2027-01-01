@@ -586,8 +586,14 @@
       render();
     }
     function getAllBrands() {
+      const genderEl = document.getElementById("genderFilter");
+      const genderVal = genderEl ? genderEl.value : "all";
+      const packActive = sharedPackIds.length > 0;
       const brands = new Set();
       PRODUCTS.forEach(p => {
+        if (packActive && !sharedPackIds.includes(p.id)) return;
+        if (activeCat !== "all" && p.cat !== activeCat) return;
+        if (genderVal !== "all" && inferGender(p) !== genderVal) return;
         if (p.brand && p.brand.trim()) brands.add(p.brand.trim());
       });
       return Array.from(brands).sort((a, b) => a.localeCompare(b));
@@ -1264,7 +1270,10 @@
       document.getElementById("policyOverlay").classList.add("open");
     }
 
-    function pickDetailOption(btn, group, val) {
+    function pickDetailOption(btn) {
+      if (!btn) return;
+      const group = btn.getAttribute('data-group');
+      const val = btn.getAttribute('data-value') || '';
       const container = btn.parentElement;
       if (!container) return;
       container.querySelectorAll('button').forEach(b => {
@@ -1289,17 +1298,16 @@
       trackEvent("view_item", { item_id: p.id, item_name: p.name, item_brand: p.brand || "", item_category: p.cat || "", currency: "INR", value: best.price });
       const colors = Array.isArray(p.colors) ? p.colors.filter(Boolean) : [];
       const sizes = Array.isArray(p.sizes) ? p.sizes.filter(Boolean) : [];
-      const escAttr = s => String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-      const escJs = s => String(s).replace(/\/g,"\\").replace(/'/g,"\'");
+      const escAttr = s => String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/'/g,"&#39;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
       const optionsHtml = (colors.length || sizes.length)
         ? '<div style="display:flex;flex-direction:column;gap:8px;margin-top:2px">' +
             (colors.length
               ? '<div><div style="font-size:12px;font-weight:700;color:#334155;margin-bottom:5px">Color: <span id="detail-sel-color" style="font-weight:500;color:#64748b">' + escAttr(colors[0]) + '</span></div>' +
-                '<div style="display:flex;flex-wrap:wrap;gap:6px">' + colors.map((c, idx) => '<button type="button" onclick="pickDetailOption(this,\'color\',\'' + escJs(c) + '\')" style="padding:5px 11px;font-size:12px;font-weight:600;border-radius:7px;border:1px solid ' + (idx===0?'#0f172a':'#e2e8f0') + ';background:' + (idx===0?'#0f172a':'#fff') + ';color:' + (idx===0?'#fff':'#334155') + ';cursor:pointer">' + escAttr(c) + '</button>').join("") + '</div></div>'
+                '<div style="display:flex;flex-wrap:wrap;gap:6px">' + colors.map((c, idx) => '<button type="button" data-group="color" data-value="' + escAttr(c) + '" onclick="pickDetailOption(this)" style="padding:5px 11px;font-size:12px;font-weight:600;border-radius:7px;border:1px solid ' + (idx===0?'#0f172a':'#e2e8f0') + ';background:' + (idx===0?'#0f172a':'#fff') + ';color:' + (idx===0?'#fff':'#334155') + ';cursor:pointer">' + escAttr(c) + '</button>').join("") + '</div></div>'
               : '') +
             (sizes.length
               ? '<div><div style="font-size:12px;font-weight:700;color:#334155;margin-bottom:5px">Size: <span id="detail-sel-size" style="font-weight:500;color:#64748b">' + escAttr(sizes[0]) + '</span></div>' +
-                '<div style="display:flex;flex-wrap:wrap;gap:6px">' + sizes.map((s, idx) => '<button type="button" onclick="pickDetailOption(this,\'size\',\'' + escJs(s) + '\')" style="min-width:42px;padding:5px 11px;font-size:12px;font-weight:600;border-radius:7px;border:1px solid ' + (idx===0?'#1d4ed8':'#e2e8f0') + ';background:' + (idx===0?'#1d4ed8':'#fff') + ';color:' + (idx===0?'#fff':'#334155') + ';cursor:pointer">' + escAttr(s) + '</button>').join("") + '</div></div>'
+                '<div style="display:flex;flex-wrap:wrap;gap:6px">' + sizes.map((s, idx) => '<button type="button" data-group="size" data-value="' + escAttr(s) + '" onclick="pickDetailOption(this)" style="min-width:42px;padding:5px 11px;font-size:12px;font-weight:600;border-radius:7px;border:1px solid ' + (idx===0?'#1d4ed8':'#e2e8f0') + ';background:' + (idx===0?'#1d4ed8':'#fff') + ';color:' + (idx===0?'#fff':'#334155') + ';cursor:pointer">' + escAttr(s) + '</button>').join("") + '</div></div>'
               : '') +
             '<div style="font-size:11px;color:#64748b">Final size stock &amp; size-wise price ' + best.store + ' checkout page par check karein.</div>' +
           '</div>'
@@ -1310,7 +1318,7 @@
             offers.map((o, idx) =>
               '<div style="padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:' + (idx===0?'none':'1px solid #f1f5f9') + ';background:' + (idx===0?'#f0fdf4':'#fff') + '">' +
                 '<div><div style="font-size:12.5px;font-weight:600">' + o.store + (idx===0?' <span style="color:#15803d">· Lowest</span>':'') + '</div>' + (idx>0 && o.price>best.price ? '<div class="tabular" style="font-size:11px;color:#64748b">+' + inr(o.price - best.price) + ' more</div>' : '') + '</div>' +
-                '<div style="display:flex;align-items:center;gap:10px"><strong class="tabular" style="font-size:13.5px">' + inr(o.price) + '</strong><a href="' + o.url + '" target="_blank" rel="noopener noreferrer sponsored" onclick="trackDeal(\'' + p.id + '\',\'compare\',\'' + String(o.store).replace(/'/g,"") + '\',' + o.price + ')" style="padding:6px 12px;border-radius:7px;font-size:12px;font-weight:600;color:#fff;background:' + (idx===0?'#ea580c':'#0f172a') + '">Buy ↗</a></div>' +
+                '<div style="display:flex;align-items:center;gap:10px"><strong class="tabular" style="font-size:13.5px">' + inr(o.price) + '</strong><a href="' + o.url + '" target="_blank" rel="noopener noreferrer sponsored" data-store="' + escAttr(o.store) + '" onclick="trackDeal(\'' + p.id + '\',\'compare\',this.getAttribute(\'data-store\'),' + o.price + ')" style="padding:6px 12px;border-radius:7px;font-size:12px;font-weight:600;color:#fff;background:' + (idx===0?'#ea580c':'#0f172a') + '">Buy ↗</a></div>' +
               '</div>'
             ).join("") +
           '</div>'
